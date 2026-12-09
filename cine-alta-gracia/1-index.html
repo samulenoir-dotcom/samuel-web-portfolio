@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CinemaCenter Alta Gracia | Cartelera y horarios</title>
+<meta name="description" content="Cartelera, horarios y próximos estrenos de CinemaCenter Alta Gracia. Propuesta de rediseño.">
+<link rel="icon" href="p-logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="top">
+  <a class="brand" href="#top"><img src="p-logo.png" alt="CinemaCenter Alta Gracia" width="56" height="56"><span>CinemaCenter<small>Alta Gracia</small></span></a>
+  <button class="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+  <nav class="links">
+    <a href="#cartelera">Cartelera</a>
+    <a href="#estrenos">Próximos estrenos</a>
+    <a href="#info">Info</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <img class="hero-poster" id="heroPoster" alt="" width="300" height="420">
+  <div class="hero-inner">
+    <p class="eyebrow">En cartelera hoy</p>
+    <h1 id="heroTitle">Cine en Alta Gracia</h1>
+    <p class="hero-meta" id="heroMeta"></p>
+    <p class="hero-syn" id="heroSyn"></p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#cartelera">Ver horarios</a>
+      <button class="btn ghost" id="heroInfo">Más info</button>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="sec" id="cartelera">
+  <div class="sec-head">
+    <h2>Cartelera</h2>
+    <p>Elegí el día y la película.</p>
+  </div>
+  <div class="days" id="days" role="tablist" aria-label="Días"></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No hay funciones cargadas para este día.</p>
+</section>
+
+<section class="sec alt" id="estrenos">
+  <div class="sec-head">
+    <h2>Próximos estrenos</h2>
+    <p>Lo que se viene a la sala.</p>
+  </div>
+  <div class="rail" id="soon"></div>
+</section>
+
+<section class="sec" id="info">
+  <div class="sec-head"><h2>Info útil</h2></div>
+  <div class="cards">
+    <article class="card"><h3>Clasificación</h3><p><b>ATP</b> apta para todo público · <b>+13</b> y <b>R-13</b> mayores de 13 · <b>R-17</b> mayores de 17.</p></div>
+    <article class="card"><h3>Idioma</h3><p>Las funciones marcadas <b>SUB</b> son subtituladas. Las demás, en español.</p></article>
+    <article class="card"><h3>Devoluciones</h3><p>Consultá las condiciones de devolución de entradas en boletería o por contacto.</p></article>
+    <article class="card"><h3>App</h3><p>Comprá y consultá funciones desde la app oficial del cine.</p></article>
+  </div>
+</section>
+
+<section class="sec alt" id="contacto">
+  <div class="sec-head"><h2>Contacto</h2><p>Dudas y sugerencias.</p></div>
+  <div class="contact">
+    <form id="cform" novalidate>
+      <label>Nombre y apellido<input name="n" autocomplete="name"></label>
+      <label>Correo electrónico*<input name="e" type="email" required autocomplete="email"></label>
+      <label>Mensaje*<textarea name="m" rows="4" required></textarea></label>
+      <button class="btn primary" type="submit">Enviar</button>
+      <p class="note" id="cnote" role="status"></p>
+    </form>
+    <div class="map">
+      <iframe title="Mapa de Alta Gracia" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-64.46%2C-31.69%2C-64.38%2C-31.64&amp;layer=mapnik"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="p-logo.png" alt="" width="48" height="48">
+  <p>CinemaCenter Alta Gracia · Alta Gracia, Córdoba</p>
+  <p class="demo">Propuesta de rediseño por Mesa Webs. Contenido tomado de cinealtagracia.com.ar. Demo sin venta real de entradas.</p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="close" id="mClose" aria-label="Cerrar">×</button>
+    <div class="m-body" id="mBody"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
