@@ -3,137 +3,149 @@
 <head>
 <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CinemaCenter Alta Gracia · Demo | Cartelera y entradas online</title>
-<meta name="description" content="Demo para CinemaCenter Alta Gracia: cartelera, horarios, compra de entradas online con elección de butacas, candy bar y cómo llegar." />
+<meta name="description" content="Demo para CinemaCenter Alta Gracia: cartelera, estrenos, compra de entradas online con elección de butacas y pago con Mercado Pago o tarjeta." />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://sdk.mercadopago.com/js/v2"></script>
 <script>tailwind.config={theme:{extend:{colors:{night:'#0A0A0E',panel:'#14141C',panel2:'#1C1C28',ink:'#F4F4F5','ink-soft':'#A1A1AA',line:'#26262F',brand:{DEFAULT:'#E50914',deep:'#B00610',soft:'#FDE8E9'},gold:'#F5C518'},fontFamily:{display:['Sora','sans-serif'],body:['Inter','sans-serif']}}}}</script>
-<style>html{scroll-behavior:smooth}::selection{background:#E50914;color:#fff}:focus-visible{outline:2px solid #E50914;outline-offset:3px;border-radius:6px}.seat{flex:1 1 0;min-width:0;height:30px;border-radius:8px 8px 3px 3px;font-size:11px;cursor:pointer}@media(max-width:480px){.seat{height:26px;font-size:10px;border-radius:6px 6px 2px 2px}}.spinner{width:36px;height:36px;border-radius:50%;border:3px solid #26262F;border-top-color:#E50914;animation:spin .8s linear infinite;margin:0 auto}@keyframes spin{to{transform:rotate(360deg)}}.seat.libre{background:#26262F;color:#A1A1AA}.seat.libre:hover{background:#E50914;color:#fff}.seat.elegida{background:#E50914;color:#fff}.seat.ocupada{background:#1C1C28;color:#52525B;cursor:not-allowed;text-decoration:line-through}.line-clamp-3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}</style>
+<style>html{scroll-behavior:smooth}::selection{background:#E50914;color:#fff}:focus-visible{outline:2px solid #E50914;outline-offset:3px;border-radius:6px}.seat{flex:1 1 0;min-width:0;height:30px;border-radius:8px 8px 3px 3px;font-size:11px;cursor:pointer}.seat.libre{background:#26262F;color:#A1A1AA}.seat.libre:hover{background:#E50914;color:#fff}.seat.elegida{background:#E50914;color:#fff}.seat.ocupada{background:#1C1C28;color:#52525B;cursor:not-allowed;text-decoration:line-through}@media(max-width:480px){.seat{height:26px;font-size:10px;border-radius:6px 6px 2px 2px}}.spinner{width:36px;height:36px;border-radius:50%;border:3px solid #26262F;border-top-color:#E50914;animation:spin .8s linear infinite;margin:0 auto}@keyframes spin{to{transform:rotate(360deg)}}.filmstrip{height:14px;background-color:#E50914;background-image:repeating-linear-gradient(90deg,#0A0A0E 0 22px,transparent 22px 44px)}.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}.star{font-size:28px;line-height:1;cursor:pointer;color:#52525B}.star.on{color:#F5C518}</style>
 </head>
 <body class="bg-night text-ink font-body antialiased">
 <div class="bg-brand text-white text-xs font-medium text-center px-4 py-2.5">PÁGINA DEMO · Rediseño propuesto para CinemaCenter Alta Gracia, creado por Mesa — <a href="index.html" class="underline">Volver al portfolio</a> · <a data-wa href="#" data-wa-msg="Hola Samuel, vi la demo para el cine y quiero una web así para mi cine." class="underline">Quiero una web así</a></div>
 <header class="sticky top-0 z-50 bg-night/90 backdrop-blur border-b border-line">
 <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-<a href="#inicio" class="flex items-center gap-3"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Empresas%2F294%2F4000%2Flogo.png?alt=media" alt="CinemaCenter Alta Gracia" class="h-10 w-auto" /><span class="hidden font-display text-sm font-bold tracking-tight sm:block">CinemaCenter Alta Gracia <span class="font-normal text-ink-soft">· Demo</span></span></a>
-<div class="hidden gap-8 text-sm font-medium text-ink-soft md:flex"><a href="#cartelera" class="hover:text-white">Cartelera</a><a href="#estrenos" class="hover:text-white">Próximos estrenos</a><a href="#candy" class="hover:text-white">Candy bar</a><a href="#llegar" class="hover:text-white">Cómo llegar</a><a href="#preguntas" class="hover:text-white">Preguntas</a></div>
-<a href="https://calendar.app.google/AKsqoZYm55JPzy9b7" target="_blank" rel="noopener" class="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-deep">Agendar llamada</a>
+<a href="#inicio" class="flex items-center gap-3"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Empresas%2F294%2F4000%2Flogo.png?alt=media" alt="CinemaCenter Alta Gracia" class="h-10 w-auto" /></a>
+<div class="hidden gap-7 text-sm font-medium text-ink-soft md:flex"><a href="#cartelera" class="hover:text-white">Cartelera</a><a href="#estrenos" class="hover:text-white">Estrenos</a><a href="#candy" class="hover:text-white">Candy bar</a><a href="#llegar" class="hover:text-white">El cine</a><a href="demo-cine-ayuda.html" class="hover:text-white">Ayuda</a></div>
+<a href="#cartelera" class="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-deep md:hidden">Cartelera</a>
 </nav></header>
+<a href="https://wa.me/5493547623741?text=Hola%20Samuel%2C%20vi%20la%20demo%20para%20el%20cine%20y%20quiero%20una%20web%20as%C3%AD%20para%20mi%20cine." target="_blank" rel="noopener" aria-label="Escribime por WhatsApp" class="fixed bottom-5 right-5 z-[90] flex items-center gap-3">
+<span class="hidden rounded-full bg-panel border border-line px-4 py-2 text-sm font-semibold shadow-lg md:block">¿Querés una web así?</span>
+<span class="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105">
+<svg viewBox="0 0 24 24" fill="currentColor" class="h-7 w-7" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</span></a>
 <main id="inicio">
 <section class="relative overflow-hidden">
 <img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Banners%2F4000%2F1%2Fprimario.png?alt=media" alt="" class="absolute inset-0 h-full w-full object-cover opacity-40" />
 <div class="absolute inset-0 bg-gradient-to-t from-night via-night/70 to-night/30"></div>
-<div class="relative mx-auto max-w-6xl px-6 py-20 lg:py-28">
-<p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Alta Gracia · Córdoba — Belgrano 466</p>
-<h1 class="mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">El cine de Alta Gracia, en tu bolsillo.</h1>
-<p class="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">Cartelera, horarios y entradas online. Elegí la película, tu función y tus butacas, sin hacer cola.</p>
-<div class="mt-8 flex flex-wrap gap-3"><a href="#cartelera" class="rounded-full bg-brand px-7 py-3.5 font-semibold text-white hover:bg-brand-deep">Ver cartelera de hoy</a><a href="#cartelera" data-ticket-open class="rounded-full border border-white/40 px-7 py-3.5 font-semibold text-white hover:bg-white/10">Comprar entradas</a></div>
-<p class="mt-6 text-sm text-ink-soft">Hoy, miércoles 9 de diciembre · 5 películas en cartelera · Todas en 2D</p>
+<div class="relative mx-auto max-w-6xl px-6 py-24 lg:py-32">
+<p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold">CinemaCenter · Alta Gracia</p>
+<h1 class="mt-5 max-w-2xl font-display text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-7xl">El cine<br />se vive acá.</h1>
+<p class="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">Cartelera de hoy, estrenos y entradas sin hacer cola.</p>
+<div class="mt-9 flex flex-wrap gap-3"><a href="#cartelera" class="rounded-full bg-brand px-7 py-3.5 font-semibold text-white hover:bg-brand-deep">Ver cartelera</a><a href="#cartelera" data-ticket-open class="rounded-full border border-white/40 px-7 py-3.5 font-semibold text-white hover:bg-white/10">Comprar entradas</a></div>
+<p class="mt-8 text-sm text-ink-soft">Hoy, miércoles 9 de diciembre · 5 películas · Todas en 2D</p>
 </div>
 </section>
-<section id="cartelera" class="mx-auto max-w-6xl px-6 py-20">
+<section class="mx-auto max-w-6xl px-6 pt-16">
+<div class="grid gap-6 rounded-2xl border border-line bg-panel p-6 sm:grid-cols-[auto_1fr] sm:p-8">
+<div class="mx-auto w-40 sm:mx-0"><button type="button" data-movie-open="Avengers: Doomsday"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F463%2Fprimario.png?alt=media" alt="Póster de Avengers: Doomsday" class="w-full rounded-xl object-cover" loading="lazy" /></button></div>
+<div>
+<p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Preestreno · 16 de diciembre</p>
+<h2 class="mt-3 font-display text-3xl font-bold tracking-tight">Avengers: Doomsday</h2>
+<p class="mt-2 text-sm text-ink-soft">Aventura · 160 min · R-13 · 2D · También en 3D</p>
+<p class="mt-3 text-sm leading-relaxed text-ink-soft">Funciones de preestreno el 16/12: 18:00, 21:20 SUB y 00:01 SUB. Estreno oficial el 17 de diciembre.</p>
+<div class="mt-5 flex flex-wrap gap-3"><button type="button" data-movie-open="Avengers: Doomsday" class="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-deep">Ver detalle</button><a href="#estrenos" class="rounded-full border border-line px-6 py-3 text-sm font-semibold">Todos los estrenos</a></div>
+</div>
+</div>
+</section>
+<section id="cartelera" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-20">
 <div class="flex flex-wrap items-end justify-between gap-4">
-<div><h2 class="font-display text-3xl font-bold tracking-tight">Cartelera de hoy</h2><p class="mt-2 text-ink-soft">Miércoles 9 de diciembre · Tocá un horario para comprar esa función.</p></div>
+<div><p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Ahora en cartelera</p><h2 class="mt-3 font-display text-3xl font-bold tracking-tight">Hoy en el cine</h2><p class="mt-2 text-ink-soft">Miércoles 9 de diciembre · Tocá un póster para ver la sinopsis y puntuarla.</p></div>
 <p class="text-sm text-ink-soft">SUB = subtitulada · Sin marca = doblada al español</p>
 </div>
 <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 <article class="overflow-hidden rounded-2xl border border-line bg-panel" data-movie="Hechizo: Bienvenidos a Heze">
-<div class="aspect-[2/3] max-h-80 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F491%2Fprimario.png?alt=media" alt="Póster de Hechizo: Bienvenidos a Heze" class="h-full w-full object-cover" loading="lazy" /></div>
+<button type="button" data-movie-open="Hechizo: Bienvenidos a Heze" class="block w-full"><div class="aspect-[2/3] max-h-80 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F491%2Fprimario.png?alt=media" alt="Póster de Hechizo: Bienvenidos a Heze" class="h-full w-full object-cover" loading="lazy" /></div></button>
 <div class="p-6"><div class="flex items-center gap-2 text-xs font-semibold"><span class="rounded-full bg-panel2 px-3 py-1 text-gold">Animación</span><span class="rounded-full bg-panel2 px-3 py-1">94 min</span><span class="rounded-full bg-panel2 px-3 py-1">ATP</span></div>
 <h3 class="mt-4 font-display text-xl font-bold">Hechizo: Bienvenidos a Heze</h3>
-<p class="mt-2 text-sm leading-relaxed text-ink-soft line-clamp-3">Una adolescente torpe y su madre aprenden que sus peculiaridades podrían ser poderes mágicos, transformando sus vidas y revelando un reino mágico oculto.</p>
-<div class="mt-5 flex flex-wrap gap-2"><button type="button" data-showtime="17:30" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">17:30</button><button type="button" data-showtime="19:40" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">19:40</button></div></div>
+<button type="button" data-movie-open="Hechizo: Bienvenidos a Heze" class="mt-1 text-sm font-semibold text-gold hover:underline">Sinopsis y puntaje →</button>
+<div class="mt-4 flex flex-wrap gap-2"><button type="button" data-showtime="17:30" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">17:30</button><button type="button" data-showtime="19:40" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">19:40</button></div></div>
 </article>
 <article class="overflow-hidden rounded-2xl border border-line bg-panel" data-movie="La Nueva Focker">
-<div class="aspect-[2/3] max-h-80 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F492%2Fprimario.png?alt=media" alt="Póster de La Nueva Focker" class="h-full w-full object-cover" loading="lazy" /></div>
+<button type="button" data-movie-open="La Nueva Focker" class="block w-full"><div class="aspect-[2/3] max-h-80 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F492%2Fprimario.png?alt=media" alt="Póster de La Nueva Focker" class="h-full w-full object-cover" loading="lazy" /></div></button>
 <div class="p-6"><div class="flex items-center gap-2 text-xs font-semibold"><span class="rounded-full bg-panel2 px-3 py-1 text-gold">Comedia</span><span class="rounded-full bg-panel2 px-3 py-1">106 min</span><span class="rounded-full bg-panel2 px-3 py-1">ATP</span></div>
 <h3 class="mt-4 font-display text-xl font-bold">La Nueva Focker</h3>
-<p class="mt-2 text-sm leading-relaxed text-ink-soft line-clamp-3">Greg y su esposa intentan criar a su hijo Henry para el éxito, hasta que conocen a los excéntricos padres de su novia y recurren a su suegro, el formidable exagente de la CIA Jack Byrnes.</p>
-<div class="mt-5 flex flex-wrap gap-2"><button type="button" data-showtime="21:30 SUB" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">21:30 · SUB</button></div></div>
+<button type="button" data-movie-open="La Nueva Focker" class="mt-1 text-sm font-semibold text-gold hover:underline">Sinopsis y puntaje →</button>
+<div class="mt-4 flex flex-wrap gap-2"><button type="button" data-showtime="21:30 SUB" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">21:30 · SUB</button></div></div>
 </article>
 <article class="overflow-hidden rounded-2xl border border-line bg-panel" data-movie="Los Juegos del Hambre: Amanecer en la Cosecha">
-<div class="aspect-[2/3] max-h-80 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F407%2Fprimario.png?alt=media" alt="Póster de Los Juegos del Hambre: Amanecer en la Cosecha" class="h-full w-full object-cover" loading="lazy" /></div>
+<button type="button" data-movie-open="Los Juegos del Hambre: Amanecer en la Cosecha" class="block w-full"><div class="aspect-[2/3] max-h-80 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F407%2Fprimario.png?alt=media" alt="Póster de Los Juegos del Hambre: Amanecer en la Cosecha" class="h-full w-full object-cover" loading="lazy" /></div></button>
 <div class="p-6"><div class="flex items-center gap-2 text-xs font-semibold"><span class="rounded-full bg-panel2 px-3 py-1 text-gold">Acción</span><span class="rounded-full bg-panel2 px-3 py-1">120 min</span><span class="rounded-full bg-panel2 px-3 py-1">+13</span></div>
 <h3 class="mt-4 font-display text-xl font-bold">Los Juegos del Hambre: Amanecer en la Cosecha</h3>
-<p class="mt-2 text-sm leading-relaxed text-ink-soft line-clamp-3">El amanecer de los 50º Juegos del Hambre: Haymitch Abernathy es seleccionado para representar al Distrito 12, en una ceremonia que cambiará su vida y la de Panem para siempre.</p>
-<div class="mt-5 flex flex-wrap gap-2"><button type="button" data-showtime="18:30" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">18:30</button><button type="button" data-showtime="21:40 SUB" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">21:40 · SUB</button></div></div>
+<button type="button" data-movie-open="Los Juegos del Hambre: Amanecer en la Cosecha" class="mt-1 text-sm font-semibold text-gold hover:underline">Sinopsis y puntaje →</button>
+<div class="mt-4 flex flex-wrap gap-2"><button type="button" data-showtime="18:30" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">18:30</button><button type="button" data-showtime="21:40 SUB" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">21:40 · SUB</button></div></div>
 </article>
 <article class="overflow-hidden rounded-2xl border border-line bg-panel" data-movie="Shaun el Cordero: El Monstruo de Mossy Bottom">
-<div class="aspect-[2/3] max-h-80 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F508%2Fprimario.png?alt=media" alt="Póster de Shaun el Cordero: El Monstruo de Mossy Bottom" class="h-full w-full object-cover" loading="lazy" /></div>
+<button type="button" data-movie-open="Shaun el Cordero: El Monstruo de Mossy Bottom" class="block w-full"><div class="aspect-[2/3] max-h-80 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F508%2Fprimario.png?alt=media" alt="Póster de Shaun el Cordero: El Monstruo de Mossy Bottom" class="h-full w-full object-cover" loading="lazy" /></div></button>
 <div class="p-6"><div class="flex items-center gap-2 text-xs font-semibold"><span class="rounded-full bg-panel2 px-3 py-1 text-gold">Animación</span><span class="rounded-full bg-panel2 px-3 py-1">80 min</span><span class="rounded-full bg-panel2 px-3 py-1">G</span></div>
 <h3 class="mt-4 font-display text-xl font-bold">Shaun el Cordero: El Monstruo de Mossy Bottom</h3>
-<p class="mt-2 text-sm leading-relaxed text-ink-soft line-clamp-3">Shaun y su rebaño viven aventuras en Mossy Bottom, cuando una serie de eventos sobrenaturales sacuden la granja: una criatura habita en las cavernas bajo la granja.</p>
-<div class="mt-5 flex flex-wrap gap-2"><button type="button" data-showtime="17:20" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">17:20</button><button type="button" data-showtime="19:30" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">19:30</button></div></div>
+<button type="button" data-movie-open="Shaun el Cordero: El Monstruo de Mossy Bottom" class="mt-1 text-sm font-semibold text-gold hover:underline">Sinopsis y puntaje →</button>
+<div class="mt-4 flex flex-wrap gap-2"><button type="button" data-showtime="17:20" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">17:20</button><button type="button" data-showtime="19:30" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">19:30</button></div></div>
 </article>
 <article class="overflow-hidden rounded-2xl border border-line bg-panel" data-movie="La Psicópata">
-<div class="aspect-[2/3] max-h-80 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F509%2Fprimario.png?alt=media" alt="Póster de La Psicópata" class="h-full w-full object-cover" loading="lazy" /></div>
+<button type="button" data-movie-open="La Psicópata" class="block w-full"><div class="aspect-[2/3] max-h-80 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F509%2Fprimario.png?alt=media" alt="Póster de La Psicópata" class="h-full w-full object-cover" loading="lazy" /></div></button>
 <div class="p-6"><div class="flex items-center gap-2 text-xs font-semibold"><span class="rounded-full bg-panel2 px-3 py-1 text-gold">Suspenso</span><span class="rounded-full bg-panel2 px-3 py-1">104 min</span><span class="rounded-full bg-panel2 px-3 py-1">R-17</span></div>
 <h3 class="mt-4 font-display text-xl font-bold">La Psicópata</h3>
-<p class="mt-2 text-sm leading-relaxed text-ink-soft line-clamp-3">En 1858, la institutriz Winifred Notty llega a la Casa Ensor para enseñar a los niños. A medida que los empleados desaparecen misteriosamente, los propietarios sospechan de sus verdaderos motivos.</p>
-<div class="mt-5 flex flex-wrap gap-2"><button type="button" data-showtime="22:00 SUB" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">22:00 · SUB</button></div></div>
+<button type="button" data-movie-open="La Psicópata" class="mt-1 text-sm font-semibold text-gold hover:underline">Sinopsis y puntaje →</button>
+<div class="mt-4 flex flex-wrap gap-2"><button type="button" data-showtime="22:00 SUB" class="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep">22:00 · SUB</button></div></div>
 </article>
 <article class="flex flex-col justify-between rounded-2xl border border-dashed border-line bg-panel p-6">
 <div><p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Avengers: Doomsday</p><h3 class="mt-3 font-display text-xl font-bold">Preestreno: 16 de diciembre</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Aventura · 160 min · R-13 · 2D. Funciones publicadas: 18:00, 21:20 SUB y 00:01 SUB. Estreno oficial 17 de diciembre.</p></div>
-<a href="#estrenos" class="mt-6 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-center hover:bg-panel2">Ver todos los estrenos</a>
+<button type="button" data-movie-open="Avengers: Doomsday" class="mt-6 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-center hover:bg-panel2">Ver detalle</button>
 </article>
 </div>
 <p class="mt-6 text-sm text-ink-soft">Próximas funciones publicadas: del 16 al 23 de diciembre. El cine publica la programación por semana.</p>
 </section>
-<section id="estrenos" class="border-y border-line bg-panel"><div class="mx-auto max-w-6xl px-6 py-20">
-<h2 class="font-display text-3xl font-bold tracking-tight">Próximos estrenos</h2>
-<div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-<article class="overflow-hidden rounded-2xl border border-line bg-night"><div class="aspect-[2/3] max-h-72 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F463%2Fprimario.png?alt=media" alt="Póster de Avengers: Doomsday" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-5"><p class="text-xs font-bold text-gold">17 DIC 2026</p><h3 class="mt-1 font-display font-bold">Avengers: Doomsday</h3><p class="mt-1 text-sm text-ink-soft">También en 3D</p></div></article>
-<article class="overflow-hidden rounded-2xl border border-line bg-night"><div class="aspect-[2/3] max-h-72 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F493%2Fprimario.png?alt=media" alt="Póster de Jumanji: En el mundo real" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-5"><p class="text-xs font-bold text-gold">31 DIC 2026</p><h3 class="mt-1 font-display font-bold">Jumanji: En el mundo real</h3></div></article>
-<article class="overflow-hidden rounded-2xl border border-line bg-night"><div class="aspect-[2/3] max-h-72 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F503%2Fprimario.png?alt=media" alt="Póster de Angry Birds 3" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-5"><p class="text-xs font-bold text-gold">7 ENE 2027</p><h3 class="mt-1 font-display font-bold">Angry Birds 3</h3></div></article>
-<article class="overflow-hidden rounded-2xl border border-line bg-night"><div class="aspect-[2/3] max-h-72 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F504%2Fprimario.png?alt=media" alt="Póster de La Era de Hielo: Mundo de Lava" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-5"><p class="text-xs font-bold text-gold">28 ENE 2027</p><h3 class="mt-1 font-display font-bold">La Era de Hielo: Mundo de Lava</h3></div></article>
-<article class="overflow-hidden rounded-2xl border border-line bg-night"><div class="aspect-[2/3] max-h-72 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F505%2Fprimario.png?alt=media" alt="Póster de Narnia: El sobrino del mago" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-5"><p class="text-xs font-bold text-gold">11 FEB 2027</p><h3 class="mt-1 font-display font-bold">Narnia: El sobrino del mago</h3></div></article>
-<article class="overflow-hidden rounded-2xl border border-line bg-night"><div class="aspect-[2/3] max-h-72 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F507%2Fprimario.png?alt=media" alt="Póster de Rastro Mortal" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-5"><p class="text-xs font-bold text-gold">11 FEB 2027</p><h3 class="mt-1 font-display font-bold">Rastro Mortal</h3></div></article>
-<article class="overflow-hidden rounded-2xl border border-line bg-night"><div class="aspect-[2/3] max-h-72 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F489%2Fprimario.png?alt=media" alt="Póster de Duna: Parte 3" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-5"><p class="text-xs font-bold text-gold">FECHA A CONFIRMAR</p><h3 class="mt-1 font-display font-bold">Duna: Parte 3</h3></div></article>
-<article class="overflow-hidden rounded-2xl border border-line bg-night"><div class="aspect-[2/3] max-h-72 w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F506%2Fprimario.png?alt=media" alt="Póster de Gatto" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-5"><p class="text-xs font-bold text-gold">4 MAR 2027</p><h3 class="mt-1 font-display font-bold">Gatto</h3></div></article>
+<section id="estrenos" class="scroll-mt-24 border-y border-line bg-panel"><div class="mx-auto max-w-6xl px-6 py-20">
+<p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Se viene</p>
+<h2 class="mt-3 font-display text-3xl font-bold tracking-tight">Próximos estrenos</h2>
+<p class="mt-2 text-ink-soft">Deslizá para ver todo lo que se viene. Tocá un póster para ver el detalle.</p>
+<div class="no-scrollbar mt-10 flex gap-4 overflow-x-auto pb-2">
+<article class="w-44 shrink-0 overflow-hidden rounded-2xl border border-line bg-night"><button type="button" data-movie-open="Avengers: Doomsday" class="block w-full text-left"><div class="aspect-[2/3] w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F463%2Fprimario.png?alt=media" alt="Póster de Avengers: Doomsday" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-4"><p class="text-xs font-bold text-gold">17 DIC 2026</p><h3 class="mt-1 font-display text-sm font-bold">Avengers: Doomsday</h3><p class="mt-1 text-xs text-ink-soft">También en 3D</p></div></button></article>
+<article class="w-44 shrink-0 overflow-hidden rounded-2xl border border-line bg-night"><button type="button" data-movie-open="Jumanji: En el mundo real" class="block w-full text-left"><div class="aspect-[2/3] w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F493%2Fprimario.png?alt=media" alt="Póster de Jumanji: En el mundo real" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-4"><p class="text-xs font-bold text-gold">31 DIC 2026</p><h3 class="mt-1 font-display text-sm font-bold">Jumanji: En el mundo real</h3></div></button></article>
+<article class="w-44 shrink-0 overflow-hidden rounded-2xl border border-line bg-night"><button type="button" data-movie-open="Angry Birds 3" class="block w-full text-left"><div class="aspect-[2/3] w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F503%2Fprimario.png?alt=media" alt="Póster de Angry Birds 3" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-4"><p class="text-xs font-bold text-gold">7 ENE 2027</p><h3 class="mt-1 font-display text-sm font-bold">Angry Birds 3</h3></div></button></article>
+<article class="w-44 shrink-0 overflow-hidden rounded-2xl border border-line bg-night"><button type="button" data-movie-open="La Era de Hielo: Mundo de Lava" class="block w-full text-left"><div class="aspect-[2/3] w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F504%2Fprimario.png?alt=media" alt="Póster de La Era de Hielo: Mundo de Lava" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-4"><p class="text-xs font-bold text-gold">28 ENE 2027</p><h3 class="mt-1 font-display text-sm font-bold">La Era de Hielo: Mundo de Lava</h3></div></button></article>
+<article class="w-44 shrink-0 overflow-hidden rounded-2xl border border-line bg-night"><button type="button" data-movie-open="Narnia: El sobrino del mago" class="block w-full text-left"><div class="aspect-[2/3] w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F505%2Fprimario.png?alt=media" alt="Póster de Narnia: El sobrino del mago" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-4"><p class="text-xs font-bold text-gold">11 FEB 2027</p><h3 class="mt-1 font-display text-sm font-bold">Narnia: El sobrino del mago</h3></div></button></article>
+<article class="w-44 shrink-0 overflow-hidden rounded-2xl border border-line bg-night"><button type="button" data-movie-open="Rastro Mortal" class="block w-full text-left"><div class="aspect-[2/3] w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F507%2Fprimario.png?alt=media" alt="Póster de Rastro Mortal" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-4"><p class="text-xs font-bold text-gold">11 FEB 2027</p><h3 class="mt-1 font-display text-sm font-bold">Rastro Mortal</h3></div></button></article>
+<article class="w-44 shrink-0 overflow-hidden rounded-2xl border border-line bg-night"><button type="button" data-movie-open="Duna: Parte 3" class="block w-full text-left"><div class="aspect-[2/3] w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F489%2Fprimario.png?alt=media" alt="Póster de Duna: Parte 3" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-4"><p class="text-xs font-bold text-gold">FECHA A CONFIRMAR</p><h3 class="mt-1 font-display text-sm font-bold">Duna: Parte 3</h3></div></button></article>
+<article class="w-44 shrink-0 overflow-hidden rounded-2xl border border-line bg-night"><button type="button" data-movie-open="Gatto" class="block w-full text-left"><div class="aspect-[2/3] w-full overflow-hidden bg-panel2"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F4000%2F506%2Fprimario.png?alt=media" alt="Póster de Gatto" class="h-full w-full object-cover" loading="lazy" /></div><div class="p-4"><p class="text-xs font-bold text-gold">4 MAR 2027</p><h3 class="mt-1 font-display text-sm font-bold">Gatto</h3></div></button></article>
 </div>
 </div></section>
-<section id="candy" class="mx-auto max-w-6xl px-6 py-20">
-<h2 class="font-display text-3xl font-bold tracking-tight">Candy bar</h2>
-<p class="mt-2 max-w-2xl text-ink-soft">Pedí tu combo antes de la función y retíralo en el candy bar. Contenido de ejemplo: el cine define su menú y precios.</p>
+<section id="candy" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-20">
+<p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Antes de la función</p>
+<h2 class="mt-3 font-display text-3xl font-bold tracking-tight">Candy bar</h2>
+<p class="mt-2 max-w-2xl text-ink-soft">Pedí tu combo y retíralo en el candy bar. Contenido de ejemplo: el cine define su menú y precios.</p>
 <div class="mt-10 grid gap-4 md:grid-cols-3">
-<article class="rounded-2xl border border-line bg-panel p-7"><h3 class="font-display font-bold">Combo Duo</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Pochoclos grandes + 2 bebidas. Para compartir en pareja.</p><p class="mt-6 text-sm font-semibold text-gold">Precio a definir por el cine</p></article>
-<article class="rounded-2xl border border-line bg-panel p-7"><h3 class="font-display font-bold">Combo Familiar</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Pochoclos extra grandes + 4 bebidas. Para toda la familia.</p><p class="mt-6 text-sm font-semibold text-gold">Precio a definir por el cine</p></article>
-<article class="rounded-2xl border border-line bg-panel p-7"><h3 class="font-display font-bold">Combo Individual</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Pochoclos medianos + 1 bebida. El clásico de siempre.</p><p class="mt-6 text-sm font-semibold text-gold">Precio a definir por el cine</p></article>
+<article class="rounded-2xl border border-line bg-panel p-7"><p class="font-display text-4xl">🍿</p><h3 class="mt-4 font-display font-bold">Combo Duo</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Pochoclos grandes + 2 bebidas. Para compartir en pareja.</p><p class="mt-6 text-sm font-semibold text-gold">Precio a definir por el cine</p></article>
+<article class="rounded-2xl border border-line bg-panel p-7"><p class="font-display text-4xl">🎬</p><h3 class="mt-4 font-display font-bold">Combo Familiar</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Pochoclos extra grandes + 4 bebidas. Para toda la familia.</p><p class="mt-6 text-sm font-semibold text-gold">Precio a definir por el cine</p></article>
+<article class="rounded-2xl border border-line bg-panel p-7"><p class="font-display text-4xl">🥤</p><h3 class="mt-4 font-display font-bold">Combo Individual</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Pochoclos medianos + 1 bebida. El clásico de siempre.</p><p class="mt-6 text-sm font-semibold text-gold">Precio a definir por el cine</p></article>
 </div>
 </section>
-<section class="mx-auto max-w-6xl px-6 pb-20">
-<h2 class="font-display text-3xl font-bold tracking-tight">Comprar entradas, en 3 pasos</h2>
+<div class="filmstrip" aria-hidden="true"></div>
+<section class="mx-auto max-w-6xl px-6 py-20">
+<p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Del sillón a la butaca</p>
+<h2 class="mt-3 font-display text-3xl font-bold tracking-tight">Comprar entradas, en 3 pasos</h2>
 <ol class="mt-10 grid gap-4 md:grid-cols-3">
-<li class="rounded-2xl bg-panel p-7"><p class="text-sm font-bold text-brand">01</p><h3 class="mt-3 font-display font-bold">Elegí película y función</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Día, horario y versión: doblada o subtitulada.</p></li>
-<li class="rounded-2xl bg-panel p-7"><p class="text-sm font-bold text-brand">02</p><h3 class="mt-3 font-display font-bold">Elegí tus butacas</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">En el mapa de la sala, hasta 10 entradas por compra.</p></li>
-<li class="rounded-2xl bg-panel p-7"><p class="text-sm font-bold text-brand">03</p><h3 class="mt-3 font-display font-bold">Pagá y recibí tus entradas</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Pagá online con Mercado Pago o tarjeta, sin salir de la página, y recibí tus entradas por mail con el código para entrar.</p></li>
+<li class="rounded-2xl border border-line bg-panel p-7"><p class="font-display text-5xl font-extrabold text-brand">01</p><h3 class="mt-4 font-display text-xl font-bold">Elegí tu peli</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Cartelera de hoy y estrenos, con horarios y versiones doblada o subtitulada.</p></li>
+<li class="rounded-2xl border border-line bg-panel p-7"><p class="font-display text-5xl font-extrabold text-brand">02</p><h3 class="mt-4 font-display text-xl font-bold">Tus butacas te esperan</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Elegí dónde sentarte en el mapa de la sala. Hasta 10 entradas por compra.</p></li>
+<li class="rounded-2xl border border-line bg-panel p-7"><p class="font-display text-5xl font-extrabold text-brand">03</p><h3 class="mt-4 font-display text-xl font-bold">Pagá y a disfrutar</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Mercado Pago o tarjeta, sin salir de la página. Las entradas llegan a tu mail.</p></li>
 </ol>
-<div class="mt-10 flex flex-wrap gap-3"><a href="https://calendar.app.google/AKsqoZYm55JPzy9b7" target="_blank" rel="noopener" class="rounded-full bg-brand px-7 py-3.5 font-semibold text-white hover:bg-brand-deep">Agendar llamada gratuita con Mesa</a><button type="button" data-ticket-open class="rounded-full border border-line px-7 py-3.5 font-semibold">Ver compra de prueba</button><a data-wa href="#" data-wa-msg="Hola, quiero consultar por la web del cine." class="rounded-full border border-line px-7 py-3.5 font-semibold">¿Prefieres escribir primero?</a></div>
-<p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">Probá cómo funciona una compra real: agendá una llamada gratuita con Mesa y vas a ver el calendario, la confirmación y el recordatorio. En la web del cine, este mismo flujo vendería las entradas.</p>
+<div class="mt-10 flex flex-wrap gap-3"><button type="button" data-ticket-open class="rounded-full bg-brand px-7 py-3.5 font-semibold text-white hover:bg-brand-deep">Comprar entradas</button><button type="button" data-ticket-open class="rounded-full border border-line px-7 py-3.5 font-semibold">Ver compra de prueba</button><a data-wa href="#" data-wa-msg="Hola, quiero consultar por la web del cine." class="rounded-full border border-line px-7 py-3.5 font-semibold">¿Prefieres escribir primero?</a></div>
+<p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">Probá la compra de prueba y fijate qué simple es. En la web del cine, este mismo flujo vendería las entradas.</p>
 </section>
-<section id="llegar" class="border-y border-line bg-panel"><div class="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-2">
-<div><h2 class="font-display text-3xl font-bold tracking-tight">Cómo llegar</h2>
+<section id="llegar" class="scroll-mt-24 border-y border-line bg-panel"><div class="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-2">
+<div><p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold">El cine</p><h2 class="mt-3 font-display text-3xl font-bold tracking-tight">Cómo llegar</h2>
 <p class="mt-4 leading-relaxed text-ink-soft">Belgrano 466, Alta Gracia, Córdoba.</p>
 <ul class="mt-6 space-y-3 text-sm leading-relaxed">
 <li><strong>Teléfono:</strong> 03547 422459</li>
 <li><strong>Email:</strong> ventas@nexoserver.com.ar</li>
 <li><strong>Funciones:</strong> primera función 17:20 · última 22:00 (hoy)</li>
 <li><strong>Devoluciones:</strong> reintegro hasta 120 minutos antes de la función.</li>
-</ul></div>
+</ul>
+<p class="mt-6 text-sm text-ink-soft">¿Dudas? Tenemos una página de ayuda con las preguntas de siempre: <a href="demo-cine-ayuda.html" class="font-semibold text-gold hover:underline">ir a Ayuda →</a></p></div>
 <div class="overflow-hidden rounded-2xl border border-line"><iframe title="Mapa: Belgrano 466, Alta Gracia" src="https://www.google.com/maps?q=Belgrano+466,+Alta+Gracia,+C%C3%B3rdoba&output=embed" class="h-72 w-full border-0" loading="lazy"></iframe></div>
 </div></section>
-<section id="preguntas" class="mx-auto max-w-6xl px-6 py-20">
-<h2 class="font-display text-3xl font-bold tracking-tight">Preguntas frecuentes</h2>
-<div class="mt-10 grid gap-4 md:grid-cols-2">
-<div class="rounded-2xl border border-line bg-panel p-7"><h3 class="font-display font-bold">¿Cómo pago mis entradas online?</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Con Mercado Pago o con tarjeta de crédito o débito, sin salir de la página. También podés reservar online y pagar en boletería.</p></div>
-<div class="rounded-2xl border border-line bg-panel p-7"><h3 class="font-display font-bold">¿Puedo devolver mis entradas?</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Sí, hasta 120 minutos antes de la función. El reintegro no incluye el cargo por servicio.</p></div>
-<div class="rounded-2xl border border-line bg-panel p-7"><h3 class="font-display font-bold">¿Los menores pueden ir solos?</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Los menores de 16 años deben ir acompañados por un adulto. Los niños de 0 a 3 años que no ocupan butaca no pagan.</p></div>
-<div class="rounded-2xl border border-line bg-panel p-7"><h3 class="font-display font-bold">¿Cuántas entradas puedo comprar?</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Hasta 10 entradas por compra online.</p></div>
-<div class="rounded-2xl border border-line bg-panel p-7"><h3 class="font-display font-bold">¿Hay programa de fidelidad?</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Sí, el Programa de Fidelidad Cinexo: puntos canjeables por entradas, para mayores de 16 años.</p></div>
-<div class="rounded-2xl border border-line bg-panel p-7"><h3 class="font-display font-bold">¿Se puede pagar en boletería?</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Sí. La venta online es con tarjeta de crédito; en boletería se paga como siempre.</p></div>
-<div class="rounded-2xl border border-line bg-panel p-7"><h3 class="font-display font-bold">¿Qué significa SUB?</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">Función subtitulada, en idioma original con subtítulos en español. Sin marca, la película está doblada.</p></div>
-</div></section>
-<section class="bg-brand"><div class="mx-auto max-w-6xl px-6 py-20 text-center"><h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">¿Vamos al cine?</h2><p class="mt-3 text-white/80">Entradas online, butacas elegidas y pochoclos esperando.</p><a href="https://calendar.app.google/AKsqoZYm55JPzy9b7" target="_blank" rel="noopener" class="mt-8 inline-block rounded-full bg-white px-8 py-4 font-semibold text-brand-deep">Agendar llamada gratuita</a></div></section>
-<footer class="mx-auto max-w-6xl px-6 py-10"><div class="flex flex-col justify-between gap-3 text-sm text-ink-soft sm:flex-row"><p class="font-display font-bold text-white">CinemaCenter Alta Gracia · Demo</p><p>Página demo · Rediseño propuesto, no es el sitio real del cine · Pósters e imágenes pertenecen a sus dueños · Hecha por <a href="index.html" class="underline font-semibold text-white">Mesa</a></p></div></footer>
+<section class="bg-brand"><div class="mx-auto max-w-6xl px-6 py-20 text-center"><h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">¿Vamos al cine?</h2><p class="mt-3 text-white/80">Entradas online, butacas elegidas y pochoclos esperando.</p><button type="button" data-ticket-open class="mt-8 inline-block rounded-full bg-white px-8 py-4 font-semibold text-brand-deep">Comprar entradas</button></div></section>
+<footer class="mx-auto max-w-6xl px-6 py-10"><div class="flex flex-col justify-between gap-3 text-sm text-ink-soft sm:flex-row"><p class="font-display font-bold text-white">CinemaCenter Alta Gracia · Demo</p><p><a href="demo-cine-ayuda.html" class="hover:text-white">Ayuda</a> · <a href="index.html" class="hover:text-white">Volver al portfolio</a></p><p>Página demo · Rediseño propuesto, no es el sitio real del cine · Pósters e imágenes pertenecen a sus dueños · Hecha por <a href="index.html" class="underline font-semibold text-white">Mesa</a></p></div></footer>
 <section style="background:#ffffff;color:#191C19;border-top:1px solid #E3E0D8;padding:64px 20px;text-align:center">
 <div style="max-width:720px;margin:0 auto">
 <p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A5E58">Mesa · Diseño web</p>
@@ -146,6 +158,49 @@
 </div>
 </section>
 </main>
+<div id="movieModal" class="hidden fixed inset-0 z-[100] flex items-end justify-center bg-black/70 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="mvTitle">
+<div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-panel p-5 text-ink sm:p-8">
+<div class="flex items-start justify-between gap-4">
+<div class="flex min-w-0 gap-5">
+<img id="mvPoster" src="" alt="" class="hidden w-36 shrink-0 rounded-xl object-cover sm:block" />
+<div class="min-w-0">
+<h3 id="mvTitle" class="font-display text-2xl font-bold"></h3>
+<p id="mvMeta" class="mt-2 text-sm text-ink-soft"></p>
+<p id="mvSynopsis" class="mt-3 text-sm leading-relaxed text-ink-soft"></p>
+<div id="mvShows" class="mt-4 flex flex-wrap gap-2"></div>
+<p id="mvNote" class="mt-3 text-sm font-semibold text-gold"></p>
+<p id="mvMine" class="hidden mt-3 text-sm font-semibold text-gold"></p>
+</div>
+</div>
+<button type="button" data-movie-close aria-label="Cerrar" class="shrink-0 rounded-full border border-line px-3 py-1 font-bold">×</button>
+</div>
+<div class="mt-6 border-t border-line pt-6">
+<h4 class="font-display font-bold">¿Ya la viste? Puntuála</h4>
+<p class="mt-1 text-sm text-ink-soft">Tu opinión ayuda a otros a elegir. Después de la función te llega un mail para puntuarla; también podés hacerlo acá.</p>
+<div id="mvRateForm" class="mt-4">
+<div class="flex gap-1" id="mvStars">
+<button type="button" data-star="1" class="star" aria-label="1 estrella">★</button>
+<button type="button" data-star="2" class="star" aria-label="2 estrellas">★</button>
+<button type="button" data-star="3" class="star" aria-label="3 estrellas">★</button>
+<button type="button" data-star="4" class="star" aria-label="4 estrellas">★</button>
+<button type="button" data-star="5" class="star" aria-label="5 estrellas">★</button>
+</div>
+<div class="mt-4 grid gap-3 sm:grid-cols-2">
+<div><label class="text-xs font-semibold text-ink-soft" for="mvName">Nombre</label><input id="mvName" placeholder="Tu nombre" class="mt-1 w-full rounded-xl border border-line bg-night px-4 py-3 text-sm" /></div>
+<div><label class="text-xs font-semibold text-ink-soft" for="mvEmail">Email</label><input id="mvEmail" type="email" placeholder="tu@email.com" class="mt-1 w-full rounded-xl border border-line bg-night px-4 py-3 text-sm" /></div>
+</div>
+<div class="mt-3"><label class="text-xs font-semibold text-ink-soft" for="mvOpinion">¿Qué te pareció? (opcional)</label><textarea id="mvOpinion" rows="2" placeholder="Contanos en una línea qué te pareció la película" class="mt-1 w-full rounded-xl border border-line bg-night px-4 py-3 text-sm"></textarea></div>
+<p id="mvRateError" class="hidden mt-3 text-sm font-semibold" style="color:#E50914"></p>
+<button type="button" id="mvRateSubmit" class="mt-4 rounded-full bg-brand px-7 py-3 font-semibold text-white hover:bg-brand-deep">Enviar mi puntuación</button>
+</div>
+<div id="mvRateDone" class="hidden mt-4 rounded-2xl bg-panel2 p-5">
+<h4 class="font-display font-bold">¡Gracias por tu opinión!</h4>
+<p id="mvRateDoneText" class="mt-2 text-sm leading-relaxed text-ink-soft"></p>
+<p class="mt-2 text-xs text-ink-soft">Simulación: en la web real, tu puntuación quedaría guardada y te llegaría un mail de confirmación.</p>
+</div>
+</div>
+</div>
+</div>
 <div id="ticketModal" class="hidden fixed inset-0 z-[100] flex items-end justify-center bg-black/70 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="ticketTitle">
 <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-panel p-5 text-ink sm:p-8">
 <div class="flex items-start justify-between gap-4"><div><h3 id="ticketTitle" class="font-display text-2xl font-bold">Comprar entradas</h3><p class="mt-1 text-sm text-ink-soft">La tarjeta y la reserva son de prueba y no cobran nada. El pago con Mercado Pago abre el checkout real.</p>
@@ -202,6 +257,7 @@
 <h3 class="font-display text-2xl font-bold">¡Compra de prueba confirmada!</h3>
 <p id="ticketSummary" class="mt-4 whitespace-pre-line text-sm leading-relaxed text-ink-soft"></p>
 <p class="mt-5 rounded-2xl bg-panel2 p-5 text-sm font-semibold">Demo: no se cobró nada, no se reservó ninguna butaca real ni se envió ningún mail. En la web real, recibirías tus entradas por mail con el código para entrar.</p>
+<p class="mt-3 text-sm text-ink-soft">Después de la función te llega un mail para puntuar la película y contarnos qué te pareció.</p>
 <div class="mt-6 flex flex-wrap gap-3"><button type="button" id="ticketAgain" class="rounded-full bg-brand px-7 py-3.5 font-semibold text-white hover:bg-brand-deep">Comprar otra función de prueba</button><button type="button" data-ticket-close class="rounded-full border border-line px-7 py-3.5 font-semibold">Cerrar</button></div>
 </div>
 </div>
@@ -221,23 +277,98 @@
   var MP_API = ''; // URL del servidor de Mercado Pago cuando esté desplegado, ej. 'https://cine-mp.onrender.com'. Vacío = simulación.
   var MP_PAYMENT_LINK = 'https://mpago.la/2DjQApM'; // Link de pago real de Samuel (monto fijo, cobra a su cuenta). Vacío = no usar.
   var MP_PUBLIC_KEY = ''; // Clave pública de Mercado Pago (prueba o producción). Vacía = simulación.
+  var FB = 'https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/';
+  var MOVIES = {
+    'Hechizo: Bienvenidos a Heze': { img: FB + 'Peliculas%2F4000%2F491%2Fprimario.png?alt=media', genre: 'Animación', dur: '94 min', rating: 'ATP', synopsis: 'Una adolescente torpe y su madre aprenden que sus peculiaridades podrían ser poderes mágicos, transformando sus vidas y revelando un reino mágico oculto.', shows: ['17:30', '19:40'] },
+    'La Nueva Focker': { img: FB + 'Peliculas%2F4000%2F492%2Fprimario.png?alt=media', genre: 'Comedia', dur: '106 min', rating: 'ATP', synopsis: 'Greg y su esposa intentan criar a su hijo Henry para el éxito, hasta que conocen a los excéntricos padres de su novia y recurren a su suegro, el formidable exagente de la CIA Jack Byrnes.', shows: ['21:30 SUB'] },
+    'Los Juegos del Hambre: Amanecer en la Cosecha': { img: FB + 'Peliculas%2F4000%2F407%2Fprimario.png?alt=media', genre: 'Acción', dur: '120 min', rating: '+13', synopsis: 'El amanecer de los 50º Juegos del Hambre: Haymitch Abernathy es seleccionado para representar al Distrito 12, en una ceremonia que cambiará su vida y la de Panem para siempre.', shows: ['18:30', '21:40 SUB'] },
+    'Shaun el Cordero: El Monstruo de Mossy Bottom': { img: FB + 'Peliculas%2F4000%2F508%2Fprimario.png?alt=media', genre: 'Animación', dur: '80 min', rating: 'G', synopsis: 'Shaun y su rebaño viven aventuras en Mossy Bottom, cuando una serie de eventos sobrenaturales sacuden la granja: una criatura habita en las cavernas bajo la granja.', shows: ['17:20', '19:30'] },
+    'La Psicópata': { img: FB + 'Peliculas%2F4000%2F509%2Fprimario.png?alt=media', genre: 'Suspenso', dur: '104 min', rating: 'R-17', synopsis: 'En 1858, la institutriz Winifred Notty llega a la Casa Ensor para enseñar a los niños. A medida que los empleados desaparecen misteriosamente, los propietarios sospechan de sus verdaderos motivos.', shows: ['22:00 SUB'] },
+    'Avengers: Doomsday': { img: FB + 'Peliculas%2F4000%2F463%2Fprimario.png?alt=media', genre: 'Aventura', dur: '160 min', rating: 'R-13', synopsis: '', shows: [], note: 'Preestreno 16 de diciembre · 18:00, 21:20 SUB y 00:01 SUB · Estreno 17 de diciembre.' },
+    'Jumanji: En el mundo real': { img: FB + 'Peliculas%2F4000%2F493%2Fprimario.png?alt=media', genre: '', dur: '', rating: '', synopsis: '', shows: [], note: 'Estreno 31 de diciembre de 2026.' },
+    'Angry Birds 3': { img: FB + 'Peliculas%2F4000%2F503%2Fprimario.png?alt=media', genre: '', dur: '', rating: '', synopsis: '', shows: [], note: 'Estreno 7 de enero de 2027.' },
+    'La Era de Hielo: Mundo de Lava': { img: FB + 'Peliculas%2F4000%2F504%2Fprimario.png?alt=media', genre: '', dur: '', rating: '', synopsis: '', shows: [], note: 'Estreno 28 de enero de 2027.' },
+    'Narnia: El sobrino del mago': { img: FB + 'Peliculas%2F4000%2F505%2Fprimario.png?alt=media', genre: '', dur: '', rating: '', synopsis: '', shows: [], note: 'Estreno 11 de febrero de 2027.' },
+    'Rastro Mortal': { img: FB + 'Peliculas%2F4000%2F507%2Fprimario.png?alt=media', genre: '', dur: '', rating: '', synopsis: '', shows: [], note: 'Estreno 11 de febrero de 2027.' },
+    'Duna: Parte 3': { img: FB + 'Peliculas%2F4000%2F489%2Fprimario.png?alt=media', genre: '', dur: '', rating: '', synopsis: '', shows: [], note: 'Fecha a confirmar.' },
+    'Gatto': { img: FB + 'Peliculas%2F4000%2F506%2Fprimario.png?alt=media', genre: '', dur: '', rating: '', synopsis: '', shows: [], note: 'Estreno 4 de marzo de 2027.' }
+  };
+  var RATINGS = {};
+  /* ---- Detalle de película + puntuación ---- */
+  var movieModal = document.getElementById('movieModal');
+  var mvRating = 0;
+  var mvCurrent = '';
+  function paintStars(n) {
+    document.querySelectorAll('#mvStars .star').forEach(function (b) {
+      b.classList.toggle('on', parseInt(b.getAttribute('data-star'), 10) <= n);
+    });
+  }
+  document.querySelectorAll('#mvStars .star').forEach(function (b) {
+    b.addEventListener('click', function () { mvRating = parseInt(b.getAttribute('data-star'), 10); paintStars(mvRating); });
+  });
+  function openMovie(title) {
+    var m = MOVIES[title];
+    if (!m) return;
+    mvCurrent = title; mvRating = 0; paintStars(0);
+    document.getElementById('mvPoster').src = m.img;
+    document.getElementById('mvPoster').alt = 'Póster de ' + title;
+    document.getElementById('mvTitle').textContent = title;
+    var meta = [m.genre, m.dur, m.rating].filter(Boolean).join(' · ');
+    document.getElementById('mvMeta').textContent = meta || 'Próximamente en CinemaCenter Alta Gracia.';
+    document.getElementById('mvSynopsis').textContent = m.synopsis || 'La sinopsis oficial se publica cerca del estreno.';
+    var showsEl = document.getElementById('mvShows');
+    showsEl.innerHTML = '';
+    m.shows.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = s;
+      b.className = 'rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep';
+      b.addEventListener('click', function () { closeMovie(); openTicket(title, s); });
+      showsEl.appendChild(b);
+    });
+    document.getElementById('mvNote').textContent = m.note || '';
+    var mine = document.getElementById('mvMine');
+    if (RATINGS[title]) { mine.textContent = 'Tu puntuación: ' + '★'.repeat(RATINGS[title]) + '☆'.repeat(5 - RATINGS[title]) + ' (' + RATINGS[title] + '/5)'; mine.classList.remove('hidden'); }
+    else { mine.classList.add('hidden'); }
+    document.getElementById('mvRateForm').classList.remove('hidden');
+    document.getElementById('mvRateDone').classList.add('hidden');
+    document.getElementById('mvRateError').classList.add('hidden');
+    movieModal.classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  }
+  function closeMovie() { movieModal.classList.add('hidden'); document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-movie-open]').forEach(function (el) { el.addEventListener('click', function () { openMovie(el.getAttribute('data-movie-open')); }); });
+  document.querySelectorAll('[data-movie-close]').forEach(function (el) { el.addEventListener('click', closeMovie); });
+  movieModal.addEventListener('click', function (e) { if (e.target === movieModal) closeMovie(); });
+  document.getElementById('mvRateSubmit').addEventListener('click', function () {
+    var errEl = document.getElementById('mvRateError');
+    var name = document.getElementById('mvName').value.trim();
+    var email = document.getElementById('mvEmail').value.trim();
+    var err = '';
+    if (!mvRating) { err = 'Elegí cuántas estrellas le das.'; }
+    else if (!name) { err = 'Decinos tu nombre.'; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err = 'Revisá el email: ahí te llega la confirmación.'; }
+    if (err) { errEl.textContent = err; errEl.classList.remove('hidden'); return; }
+    errEl.classList.add('hidden');
+    RATINGS[mvCurrent] = mvRating;
+    var op = document.getElementById('mvOpinion').value.trim();
+    document.getElementById('mvRateDoneText').textContent = 'Puntuaste "' + mvCurrent + '" con ' + mvRating + '/5.' + (op ? ' Tu opinión: "' + op + '"' : '') + ' Te enviamos un mail a ' + email + ' para confirmar tu puntuación.';
+    document.getElementById('mvRateForm').classList.add('hidden');
+    document.getElementById('mvRateDone').classList.remove('hidden');
+    var mine = document.getElementById('mvMine');
+    mine.textContent = 'Tu puntuación: ' + '★'.repeat(mvRating) + '☆'.repeat(5 - mvRating) + ' (' + mvRating + '/5)';
+    mine.classList.remove('hidden');
+  });
+  /* ---- Compra de entradas ---- */
   var modal = document.getElementById('ticketModal');
   var form = document.getElementById('ticketForm');
   var pay = document.getElementById('ticketPay');
   var processing = document.getElementById('ticketProcessing');
   var done = document.getElementById('ticketDone');
-  var lastSummary = '';
-  function setStep(n) {
-    document.querySelectorAll('#ticketSteps [data-step]').forEach(function (el) {
-      var on = parseInt(el.getAttribute('data-step'), 10) === n;
-      el.className = 'rounded-full px-3 py-1 ' + (on ? 'bg-brand text-white' : 'bg-panel2 text-ink-soft');
-    });
-  }
   var summary = document.getElementById('ticketSummary');
   var movieSel = document.getElementById('tkMovie');
   var showSel = document.getElementById('tkShow');
   var seatMap = document.getElementById('seatMap');
   var seatSummary = document.getElementById('seatSummary');
+  var lastSummary = '';
   if (!modal || !form) return;
   Object.keys(SHOWS).forEach(function (m) { var o = document.createElement('option'); o.textContent = m; o.value = m; movieSel.appendChild(o); });
   function fillShows() {
@@ -246,6 +377,12 @@
   }
   movieSel.addEventListener('change', fillShows);
   fillShows();
+  function setStep(n) {
+    document.querySelectorAll('#ticketSteps [data-step]').forEach(function (el) {
+      var on = parseInt(el.getAttribute('data-step'), 10) === n;
+      el.className = 'rounded-full px-3 py-1 ' + (on ? 'bg-brand text-white' : 'bg-panel2 text-ink-soft');
+    });
+  }
   var selected = [];
   function renderSeats() {
     seatMap.innerHTML = '';
@@ -280,7 +417,7 @@
     seatSummary.textContent = selected.length === 0 ? 'Ninguna butaca elegida todavía.' : 'Butacas elegidas (' + selected.length + '): ' + selected.slice().sort().join(', ') + '.';
   }
   renderSeats();
-  function openModal(movie, showtime) {
+  function openTicket(movie, showtime) {
     if (movie && SHOWS[movie]) { movieSel.value = movie; fillShows(); }
     if (showtime) { showSel.value = showtime; }
     form.classList.remove('hidden'); pay.classList.add('hidden'); processing.classList.add('hidden'); done.classList.add('hidden');
@@ -288,17 +425,17 @@
     modal.classList.remove('hidden'); document.body.style.overflow = 'hidden';
     setTimeout(function () { var f = document.getElementById('tkName'); if (f) f.focus(); }, 50);
   }
-  function closeModal() { modal.classList.add('hidden'); document.body.style.overflow = ''; }
-  document.querySelectorAll('[data-ticket-open]').forEach(function (el) { el.addEventListener('click', function (e) { e.preventDefault(); openModal(); }); });
+  function closeTicket() { modal.classList.add('hidden'); document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-ticket-open]').forEach(function (el) { el.addEventListener('click', function (e) { e.preventDefault(); openTicket(); }); });
   document.querySelectorAll('[data-showtime]').forEach(function (el) {
     el.addEventListener('click', function () {
       var card = el.closest('[data-movie]');
-      openModal(card ? card.getAttribute('data-movie') : null, el.getAttribute('data-showtime'));
+      openTicket(card ? card.getAttribute('data-movie') : null, el.getAttribute('data-showtime'));
     });
   });
-  document.querySelectorAll('[data-ticket-close]').forEach(function (el) { el.addEventListener('click', closeModal); });
-  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+  document.querySelectorAll('[data-ticket-close]').forEach(function (el) { el.addEventListener('click', closeTicket); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeTicket(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeTicket(); closeMovie(); } });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (selected.length === 0) { seatSummary.textContent = 'Elegí al menos una butaca para continuar.'; seatSummary.style.color = '#E50914'; return; }
