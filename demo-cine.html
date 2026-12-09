@@ -3,39 +3,42 @@
 <head>
 <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>CinemaCenter Alta Gracia · Demo app | Cartelera y entradas online</title>
-<meta name="description" content="Demo app para CinemaCenter Alta Gracia: películas, candy bar, mis entradas, preventa de estrenos y mi cuenta. Compra de entradas online con butacas y Mercado Pago." />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<meta name="description" content="Demo app para CinemaCenter Alta Gracia: películas, candy bar, mis entradas, preventa de estrenos y mi cuenta. Compra de entradas online con Mercado Pago." />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://sdk.mercadopago.com/js/v2"></script>
-<script>tailwind.config={theme:{extend:{colors:{night:'#0A0A0E',panel:'#14141C',panel2:'#1C1C28',ink:'#F4F4F5','ink-soft':'#A1A1AA',line:'#26262F',brand:{DEFAULT:'#E50914',deep:'#B00610',soft:'#FDE8E9'},gold:'#F5C518'},fontFamily:{display:['Sora','sans-serif'],body:['Inter','sans-serif']}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{night:'#0B1D33',panel:'#12293F',panel2:'#1B3A57',ink:'#F4F4F5','ink-soft':'#A8C4D8',line:'#2A4A6B',brand:{DEFAULT:'#C0272D',deep:'#9E1B22',soft:'#FBE9EA'},gold:'#9CC8E8'},fontFamily:{display:['Playfair Display','serif'],bar:['Archivo','sans-serif'],body:['Inter','sans-serif']}}}}</script>
 <style>
 html{scroll-behavior:smooth}
-::selection{background:#E50914;color:#fff}
-:focus-visible{outline:2px solid #E50914;outline-offset:3px;border-radius:6px}
-body{background:#050508}
-.app-shell{max-width:480px;margin:0 auto;min-height:100dvh;background:#0A0A0E;box-shadow:0 0 0 1px #26262F,0 0 60px rgba(0,0,0,.6)}
+::selection{background:#C0272D;color:#fff}
+:focus-visible{outline:2px solid #C0272D;outline-offset:3px;border-radius:6px}
+body{background:#060F1A}
+.app-shell{max-width:480px;margin:0 auto;min-height:100dvh;background:#0B1D33;box-shadow:0 0 0 1px #2A4A6B,0 0 60px rgba(0,0,0,.6)}
 .tab-page{display:none}
 .tab-page.active{display:block;animation:fadein .25s ease}
 @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .tab-btn{color:#A1A1AA}
 .tab-btn.active{color:#fff}
-.tab-btn.active .tab-label{color:#F5C518}
-.tab-btn.active svg{color:#E50914}
-.seat{flex:1 1 0;min-width:0;height:30px;border-radius:8px 8px 3px 3px;font-size:11px;cursor:pointer}
-.seat.libre{background:#26262F;color:#A1A1AA}
-.seat.libre:hover{background:#E50914;color:#fff}
-.seat.elegida{background:#E50914;color:#fff}
-.seat.ocupada{background:#1C1C28;color:#52525B;cursor:not-allowed;text-decoration:line-through}
-@media(max-width:480px){.seat{height:26px;font-size:10px;border-radius:6px 6px 2px 2px}}
-.spinner{width:36px;height:36px;border-radius:50%;border:3px solid #26262F;border-top-color:#E50914;animation:spin .8s linear infinite;margin:0 auto}
+.tab-btn.active .tab-label{color:#9CC8E8}
+.tab-btn.active svg{color:#C0272D}
+.spinner{width:36px;height:36px;border-radius:50%;border:3px solid #2A4A6B;border-top-color:#C0272D;animation:spin .8s linear infinite;margin:0 auto}
 @keyframes spin{to{transform:rotate(360deg)}}
-.filmstrip{height:14px;background-color:#E50914;background-image:repeating-linear-gradient(90deg,#0A0A0E 0 22px,transparent 22px 44px)}
+.filmstrip{height:14px;background-color:#C0272D;background-image:repeating-linear-gradient(90deg,#0B1D33 0 22px,transparent 22px 44px)}
+.stars-arc{display:flex;justify-content:center;gap:7px;color:#C0272D;font-size:17px;line-height:1}
+.stars-arc span:nth-child(1){transform:translateY(10px)}
+.stars-arc span:nth-child(2){transform:translateY(5px)}
+.stars-arc span:nth-child(3){transform:translateY(1px)}
+.stars-arc span:nth-child(4){transform:translateY(-2px)}
+.stars-arc span:nth-child(5){transform:translateY(-2px)}
+.stars-arc span:nth-child(6){transform:translateY(1px)}
+.stars-arc span:nth-child(7){transform:translateY(5px)}
+.stars-arc span:nth-child(8){transform:translateY(10px)}
 .no-scrollbar::-webkit-scrollbar{display:none}
 .no-scrollbar{scrollbar-width:none}
 .star{font-size:28px;line-height:1;cursor:pointer;color:#52525B}
-.star.on{color:#F5C518}
+.star.on{color:#C0272D}
 .ticket-notch{position:relative}
-.ticket-notch::before,.ticket-notch::after{content:"";position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#0A0A0E;transform:translateY(-50%)}
+.ticket-notch::before,.ticket-notch::after{content:"";position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#0B1D33;transform:translateY(-50%)}
 .ticket-notch::before{left:-11px}
 .ticket-notch::after{right:-11px}
 </style>
@@ -45,7 +48,7 @@ body{background:#050508}
 <div class="app-shell relative pb-28">
 <header class="sticky top-0 z-40 border-b border-line bg-night/95 backdrop-blur">
 <div class="flex items-center justify-between px-4 py-3">
-<a href="#" data-tab-link="peliculas" class="flex items-center gap-2.5"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Empresas%2F294%2F4000%2Flogo.png?alt=media" alt="CinemaCenter Alta Gracia" class="h-9 w-auto" /><span class="leading-tight"><span class="block font-display text-sm font-bold">CinemaCenter</span><span class="block text-[11px] text-ink-soft">Alta Gracia</span></span></a>
+<a href="#" data-tab-link="peliculas" class="flex items-center gap-2.5"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Empresas%2F294%2F4000%2Flogo.png?alt=media" alt="CinemaCenter Alta Gracia" class="h-9 w-auto rounded-full" /><span class="leading-tight"><span class="block font-display text-sm font-bold">CinemaCenter</span><span class="block text-[11px] text-ink-soft">Alta Gracia</span></span></a>
 <span class="rounded-full bg-panel2 px-3 py-1.5 text-[11px] font-semibold text-ink-soft">Hoy · mié 9 dic</span>
 </div>
 </header>
@@ -56,10 +59,12 @@ body{background:#050508}
 <div class="relative overflow-hidden">
 <img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Banners%2F4000%2F1%2Fprimario.png?alt=media" alt="" class="absolute inset-0 h-full w-full object-cover opacity-40" />
 <div class="absolute inset-0 bg-gradient-to-t from-night via-night/70 to-night/30"></div>
-<div class="relative px-5 py-10">
-<p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold">CinemaCenter · Alta Gracia</p>
-<h1 class="mt-3 font-display text-4xl font-extrabold leading-[1.02] tracking-tight">El cine<br />se vive acá.</h1>
-<p class="mt-3 text-sm leading-relaxed text-ink-soft">Cartelera de hoy, entradas sin hacer cola y pochoclos esperando.</p>
+<div class="relative px-5 py-10 text-center">
+<div class="stars-arc" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+<p class="mt-4 font-display text-[34px] font-black leading-none tracking-wide">CINEMACENTER</p>
+<p class="mx-auto mt-3 inline-block rounded-sm bg-brand px-4 py-1.5 font-bar text-sm font-extrabold uppercase tracking-[0.3em] text-white">★&nbsp; Alta Gracia &nbsp;★</p>
+<h1 class="mt-5 font-display text-3xl font-bold leading-tight">El cine se vive acá.</h1>
+<p class="mt-2 text-sm leading-relaxed text-ink-soft">Cartelera de hoy, entradas sin hacer cola y pochoclos esperando.</p>
 </div>
 </div>
 
@@ -124,11 +129,11 @@ body{background:#050508}
 
 <div class="filmstrip mt-10" aria-hidden="true"></div>
 <div class="px-4 py-8">
-<p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">Del sillón a la butaca</p>
+<p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">Del sillón a la pantalla</p>
 <h2 class="mt-2 font-display text-2xl font-bold tracking-tight">Comprar entradas, en 3 pasos</h2>
 <ol class="mt-5 space-y-3">
 <li class="flex gap-4 rounded-2xl border border-line bg-panel p-5"><p class="font-display text-3xl font-extrabold text-brand">01</p><div><h3 class="font-display font-bold">Elegí tu peli</h3><p class="mt-1 text-xs leading-relaxed text-ink-soft">Cartelera de hoy y estrenos, con horarios y versiones doblada o subtitulada.</p></div></li>
-<li class="flex gap-4 rounded-2xl border border-line bg-panel p-5"><p class="font-display text-3xl font-extrabold text-brand">02</p><div><h3 class="font-display font-bold">Tus butacas te esperan</h3><p class="mt-1 text-xs leading-relaxed text-ink-soft">Elegí dónde sentarte en el mapa de la sala. Hasta 10 entradas por compra.</p></div></li>
+<li class="flex gap-4 rounded-2xl border border-line bg-panel p-5"><p class="font-display text-3xl font-extrabold text-brand">02</p><div><h3 class="font-display font-bold">¿Cuántas entradas?</h3><p class="mt-1 text-xs leading-relaxed text-ink-soft">Elegí la cantidad. Hasta 10 entradas por compra, sin elegir butaca, como en el cine.</p></div></li>
 <li class="flex gap-4 rounded-2xl border border-line bg-panel p-5"><p class="font-display text-3xl font-extrabold text-brand">03</p><div><h3 class="font-display font-bold">Pagá y a disfrutar</h3><p class="mt-1 text-xs leading-relaxed text-ink-soft">Mercado Pago o tarjeta, sin salir de la app. Las entradas llegan a tu mail y quedan guardadas en Mis entradas.</p></div></li>
 </ol>
 <button type="button" data-ticket-open class="mt-5 w-full rounded-full bg-brand px-7 py-3.5 font-semibold text-white hover:bg-brand-deep">Comprar entradas</button>
@@ -280,7 +285,7 @@ body{background:#050508}
 <div><label class="text-xs font-semibold text-ink-soft" for="mvEmail">Email</label><input id="mvEmail" type="email" placeholder="tu@email.com" class="mt-1 w-full rounded-xl border border-line bg-night px-4 py-3 text-sm" /></div>
 </div>
 <div class="mt-3"><label class="text-xs font-semibold text-ink-soft" for="mvOpinion">¿Qué te pareció? (opcional)</label><textarea id="mvOpinion" rows="2" placeholder="Contanos en una línea qué te pareció la película" class="mt-1 w-full rounded-xl border border-line bg-night px-4 py-3 text-sm"></textarea></div>
-<p id="mvRateError" class="hidden mt-3 text-sm font-semibold" style="color:#E50914"></p>
+<p id="mvRateError" class="hidden mt-3 text-sm font-semibold" style="color:#C0272D"></p>
 <button type="button" id="mvRateSubmit" class="mt-4 w-full rounded-full bg-brand px-7 py-3 font-semibold text-white hover:bg-brand-deep">Enviar mi puntuación</button>
 </div>
 <div id="mvRateDone" class="hidden mt-5 rounded-2xl bg-panel2 p-5">
@@ -295,12 +300,12 @@ body{background:#050508}
 <div class="max-h-[88dvh] w-full max-w-[480px] overflow-y-auto rounded-3xl border border-line bg-panel p-6">
 <div class="flex items-start justify-between gap-4"><div><h3 id="ticketTitle" class="font-display text-xl font-bold">Comprar entradas</h3><p class="mt-1 text-xs text-ink-soft">La tarjeta y la reserva son de prueba y no cobran nada. El pago con Mercado Pago abre el checkout real.</p></div><button type="button" data-ticket-close class="shrink-0 rounded-full border border-line px-3 py-1.5 text-sm font-semibold">✕</button></div>
 <div class="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold" id="ticketSteps">
-<span data-step="1" class="rounded-full px-3 py-1">1 · Butacas</span><span data-step="2" class="rounded-full px-3 py-1">2 · Pago</span><span data-step="3" class="rounded-full px-3 py-1">3 · ¡Listo!</span>
+<span data-step="1" class="rounded-full px-3 py-1">1 · Entradas</span><span data-step="2" class="rounded-full px-3 py-1">2 · Pago</span><span data-step="3" class="rounded-full px-3 py-1">3 · ¡Listo!</span>
 </div>
 <form id="ticketForm" class="mt-5 grid gap-4">
 <div><label class="text-sm font-semibold" for="tkMovie">Película</label><select id="tkMovie" class="mt-1 w-full rounded-xl border border-line bg-night px-4 py-3 text-sm"></select></div>
 <div><label class="text-sm font-semibold" for="tkShow">Función · hoy, miércoles 9 de diciembre</label><select id="tkShow" class="mt-1 w-full rounded-xl border border-line bg-night px-4 py-3 text-sm"></select></div>
-<div><p class="text-sm font-semibold">Elegí tus butacas <span class="font-normal text-ink-soft">(tocá para elegir, máx. 10)</span></p><div class="mt-2 rounded-xl border border-line bg-night p-3"><p class="mb-3 text-center text-xs font-semibold tracking-widest text-ink-soft">PANTALLA</p><div id="seatMap" class="grid gap-1.5"></div><p class="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-ink-soft"><span><span class="mr-1 inline-block h-3 w-3 rounded-sm bg-[#26262F] align-middle"></span>Libre</span><span><span class="mr-1 inline-block h-3 w-3 rounded-sm bg-brand align-middle"></span>Elegida</span><span><span class="mr-1 inline-block h-3 w-3 rounded-sm bg-[#1C1C28] align-middle"></span>Ocupada</span></p></div><p id="seatSummary" class="mt-2 text-sm text-ink-soft">Ninguna butaca elegida todavía.</p></div>
+<div><p class="text-sm font-semibold">¿Cuántas entradas? <span class="font-normal text-ink-soft">(máx. 10 por compra)</span></p><div class="mt-2 flex items-center gap-4 rounded-xl border border-line bg-night p-4"><button type="button" id="qtyMinus" aria-label="Quitar una entrada" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-xl font-bold hover:bg-panel2">−</button><span id="qtyValue" class="min-w-10 text-center font-display text-3xl font-black">2</span><button type="button" id="qtyPlus" aria-label="Agregar una entrada" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-xl font-bold hover:bg-panel2">+</button><span class="text-sm text-ink-soft">entradas para esta función</span></div><p id="qtySummary" class="mt-2 text-sm text-ink-soft">2 entradas.</p></div>
 <div><label class="text-sm font-semibold" for="tkName">Nombre</label><input id="tkName" required placeholder="Tu nombre" class="mt-1 w-full rounded-xl border border-line bg-night px-4 py-3 text-sm" /></div>
 <div><label class="text-sm font-semibold" for="tkEmail">Email</label><input id="tkEmail" type="email" required placeholder="tu@email.com" class="mt-1 w-full rounded-xl border border-line bg-night px-4 py-3 text-sm" /></div>
 <div id="ticketCandyBox" class="hidden rounded-xl border border-line bg-night p-4">
@@ -331,7 +336,7 @@ body{background:#050508}
 <div><label class="text-xs font-semibold text-ink-soft" for="cardCvc">CVC</label><input id="cardCvc" inputmode="numeric" autocomplete="off" placeholder="123" class="mt-1 w-full rounded-xl border border-line bg-panel px-4 py-3 text-sm" /></div>
 </div>
 </div>
-<p id="cardError" class="hidden mt-3 text-sm font-semibold" style="color:#E50914"></p>
+<p id="cardError" class="hidden mt-3 text-sm font-semibold" style="color:#C0272D"></p>
 <button type="button" id="cardPayBtn" class="mt-4 w-full rounded-full bg-brand px-7 py-3.5 font-semibold text-white hover:bg-brand-deep">Pagar</button>
 </div>
 <button type="button" id="ticketPayBack" class="mt-4 text-sm font-semibold underline">Volver a la compra</button>
@@ -365,7 +370,6 @@ body{background:#050508}
     'Shaun el Cordero: El Monstruo de Mossy Bottom': ['17:20', '19:30'],
     'La Psicópata': ['22:00 SUB']
   };
-  var OCCUPIED = { 'A3': 1, 'A4': 1, 'B5': 1, 'B6': 1, 'C1': 1, 'D9': 1, 'D10': 1, 'E4': 1, 'F2': 1, 'F3': 1 };
   var MP_API = ''; // URL del servidor de Mercado Pago cuando esté desplegado, ej. 'https://cine-mp.onrender.com'. Vacío = simulación.
   var MP_PAYMENT_LINK = 'https://mpago.la/2DjQApM'; // Link de pago real de Samuel (monto fijo, cobra a su cuenta). Vacío = no usar.
   var MP_PUBLIC_KEY = ''; // Clave pública de Mercado Pago (prueba o producción). Vacía = simulación.
@@ -407,7 +411,6 @@ body{background:#050508}
   var TICKETS = load('cine_tickets', []);
   var CART = load('cine_candy', {});
   var NOTIFY = load('cine_notify', []);
-  var SOLD = load('cine_occupied', {}); // {"Película|17:30": ["A1","A2"]}
   /* ---------- Menú inferior / pestañas ---------- */
   var TABS = ['peliculas', 'candy', 'entradas', 'estrenos', 'cuenta'];
   function switchTab(name) {
@@ -529,8 +532,9 @@ body{background:#050508}
       var sim = /simulaci/i.test(t.method);
       var badge = sim ? '<span class="rounded-full bg-panel2 px-2.5 py-1 text-[10px] font-bold text-gold">SIMULACIÓN · NO SE COBRÓ</span>' : '<span class="rounded-full bg-panel2 px-2.5 py-1 text-[10px] font-bold text-gold">MERCADO PAGO</span>';
       var candyLine = (t.candy && t.candy.length) ? '<p class="mt-1 text-xs text-ink-soft">Candy: ' + t.candy.join(', ') + '</p>' : '';
+      var q = t.qty || (t.seats ? t.seats.length : 1);
       card.innerHTML = '<div class="p-5"><div class="flex items-start justify-between gap-3"><div><h3 class="font-display font-bold leading-tight">' + t.movie + '</h3><p class="mt-1 text-xs text-ink-soft">' + t.date + ' · ' + t.show + ' · 2D</p></div>' + badge + '</div>' +
-        '<p class="mt-3 text-sm">Butacas: <strong>' + t.seats.join(', ') + '</strong> (' + t.seats.length + (t.seats.length === 1 ? ' entrada)' : ' entradas)') + '</p>' +
+        '<p class="mt-3 text-sm">Entradas: <strong>' + q + '</strong> (' + q + (q === 1 ? ' entrada)' : ' entradas)') + '</p>' +
         '<p class="mt-1 text-xs text-ink-soft">' + t.name + ' · ' + t.email + '</p>' + candyLine +
         '<p class="mt-1 text-xs text-ink-soft">Pago: ' + t.method + '</p></div>' +
         '<div class="ticket-notch border-t border-dashed border-line bg-panel2 px-5 py-4 text-center"><p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-ink-soft">Código de entrada</p><p class="mt-1 font-mono text-2xl font-bold tracking-[0.2em]">' + t.code + '</p><p class="mt-1 text-[11px] text-ink-soft">Mostrá este código en la puerta · Belgrano 466, Alta Gracia</p></div>';
@@ -542,8 +546,6 @@ body{background:#050508}
       del.addEventListener('click', function () {
         TICKETS = TICKETS.filter(function (x) { return x.id !== t.id; });
         save('cine_tickets', TICKETS);
-        var key = t.movie + '|' + t.show;
-        if (SOLD[key]) { SOLD[key] = SOLD[key].filter(function (s) { return t.seats.indexOf(s) === -1; }); save('cine_occupied', SOLD); }
         renderMyTickets();
       });
       foot.appendChild(del);
@@ -624,8 +626,10 @@ body{background:#050508}
   var summary = document.getElementById('ticketSummary');
   var movieSel = document.getElementById('tkMovie');
   var showSel = document.getElementById('tkShow');
-  var seatMap = document.getElementById('seatMap');
-  var seatSummary = document.getElementById('seatSummary');
+  var qtyMinus = document.getElementById('qtyMinus');
+  var qtyPlus = document.getElementById('qtyPlus');
+  var qtyValue = document.getElementById('qtyValue');
+  var qtySummary = document.getElementById('qtySummary');
   var lastSummary = '';
   var lastCandy = [];
   if (!modal || !form) return;
@@ -634,7 +638,7 @@ body{background:#050508}
     showSel.innerHTML = '';
     SHOWS[movieSel.value].forEach(function (s) { var o = document.createElement('option'); o.textContent = s; o.value = s; showSel.appendChild(o); });
   }
-  movieSel.addEventListener('change', function () { fillShows(); renderSeats(); });
+  movieSel.addEventListener('change', function () { fillShows(); });
   fillShows();
   function setStep(n) {
     document.querySelectorAll('#ticketSteps [data-step]').forEach(function (el) {
@@ -642,49 +646,20 @@ body{background:#050508}
       el.className = 'rounded-full px-3 py-1 ' + (on ? 'bg-brand text-white' : 'bg-panel2 text-ink-soft');
     });
   }
-  var selected = [];
-  function isOccupied(id) {
-    if (OCCUPIED[id]) return true;
-    var key = movieSel.value + '|' + showSel.value;
-    return (SOLD[key] || []).indexOf(id) !== -1;
+  var qty = 2;
+  function renderQty() {
+    qtyValue.textContent = qty;
+    qtySummary.textContent = qty + (qty === 1 ? ' entrada.' : ' entradas.');
+    qtyMinus.style.opacity = qty <= 1 ? '0.4' : '1';
+    qtyPlus.style.opacity = qty >= 10 ? '0.4' : '1';
   }
-  function renderSeats() {
-    seatMap.innerHTML = '';
-    ['A', 'B', 'C', 'D', 'E', 'F'].forEach(function (row) {
-      var rowEl = document.createElement('div');
-      rowEl.className = 'flex min-w-0 items-center gap-1';
-      var lab = document.createElement('span');
-      lab.className = 'w-4 text-right text-xs font-bold text-ink-soft';
-      lab.textContent = row;
-      rowEl.appendChild(lab);
-      for (var i = 1; i <= 10; i++) {
-        (function (id) {
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.textContent = i;
-          b.setAttribute('aria-label', 'Butaca ' + id);
-          if (isOccupied(id)) { b.className = 'seat ocupada'; b.disabled = true; }
-          else if (selected.indexOf(id) !== -1) { b.className = 'seat elegida'; }
-          else { b.className = 'seat libre'; }
-          b.addEventListener('click', function () {
-            var at = selected.indexOf(id);
-            if (at !== -1) { selected.splice(at, 1); }
-            else if (selected.length >= 10) { return; }
-            else { selected.push(id); }
-            renderSeats();
-          });
-          rowEl.appendChild(b);
-        })(row + i);
-      }
-      seatMap.appendChild(rowEl);
-    });
-    seatSummary.textContent = selected.length === 0 ? 'Ninguna butaca elegida todavía.' : 'Butacas elegidas (' + selected.length + '): ' + selected.slice().sort().join(', ') + '.';
-  }
-  renderSeats();
+  qtyMinus.addEventListener('click', function () { if (qty > 1) { qty--; renderQty(); } });
+  qtyPlus.addEventListener('click', function () { if (qty < 10) { qty++; renderQty(); } });
+  renderQty();
   function openTicket(movie, showtime) {
     if (movie && SHOWS[movie]) { movieSel.value = movie; fillShows(); }
     if (showtime) { showSel.value = showtime; }
-    selected = []; renderSeats();
+    qty = 2; renderQty();
     form.classList.remove('hidden'); pay.classList.add('hidden'); processing.classList.add('hidden'); done.classList.add('hidden');
     document.getElementById('cardForm').classList.add('hidden'); document.getElementById('mpStatus').classList.add('hidden'); document.getElementById('mpConfirmBtn').classList.add('hidden'); setStep(1);
     var candyBox = document.getElementById('ticketCandyBox');
@@ -710,12 +685,10 @@ body{background:#050508}
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeTicket(); closeMovie(); } });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (selected.length === 0) { seatSummary.textContent = 'Elegí al menos una butaca para continuar.'; seatSummary.style.color = '#E50914'; return; }
-    seatSummary.style.color = '';
     var get = function (id) { return document.getElementById(id).value.trim(); };
     lastCandy = [];
     CANDY.forEach(function (c) { if (CART[c.id]) lastCandy.push(c.name + ' × ' + CART[c.id]); });
-    lastSummary = 'Película: ' + movieSel.value + '\nFunción: hoy, miércoles 9 de diciembre · ' + showSel.value + ' · 2D\nButacas: ' + selected.slice().sort().join(', ') + ' (' + selected.length + (selected.length === 1 ? ' entrada)' : ' entradas)') + '\nNombre: ' + get('tkName') + '\nEmail: ' + get('tkEmail') + (lastCandy.length ? '\nCandy: ' + lastCandy.join(', ') : '');
+    lastSummary = 'Película: ' + movieSel.value + '\nFunción: hoy, miércoles 9 de diciembre · ' + showSel.value + ' · 2D\nEntradas: ' + qty + (qty === 1 ? ' entrada' : ' entradas') + '\nNombre: ' + get('tkName') + '\nEmail: ' + get('tkEmail') + (lastCandy.length ? '\nCandy: ' + lastCandy.join(', ') : '');
     document.getElementById('ticketPaySummary').textContent = lastSummary + '\nTotal: a definir por el cine';
     form.classList.add('hidden'); pay.classList.remove('hidden'); modal.scrollTop = 0; setStep(2);
   });
@@ -732,16 +705,13 @@ body{background:#050508}
       movie: movieSel.value,
       show: showSel.value,
       date: 'miércoles 9 de diciembre',
-      seats: selected.slice().sort(),
+      qty: qty,
       name: document.getElementById('tkName').value.trim(),
       email: document.getElementById('tkEmail').value.trim(),
       method: method,
       candy: lastCandy.slice()
     });
     save('cine_tickets', TICKETS);
-    var key = movieSel.value + '|' + showSel.value;
-    SOLD[key] = (SOLD[key] || []).concat(selected.slice().sort());
-    save('cine_occupied', SOLD);
     CART = {}; save('cine_candy', CART);
     renderCandy(); renderMyTickets();
   }
@@ -763,7 +733,7 @@ body{background:#050508}
     fetch(MP_API.replace(/\/$/, '') + '/create-preference', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ movie: movieSel.value, show: showSel.value, seats: selected.slice().sort() }),
+      body: JSON.stringify({ movie: movieSel.value, show: showSel.value, qty: qty }),
       signal: ctrl.signal,
     }).then(function (r) { clearTimeout(timer); return r.json().then(function (d) { return { ok: r.ok, d: d }; }); }).then(function (res) {
       if (res.ok && res.d && res.d.init_point) {
@@ -829,7 +799,7 @@ body{background:#050508}
           token: tokenRes.id,
           payment_method_id: pm.id,
           payer_email: document.getElementById('tkEmail').value.trim(),
-          movie: movieSel.value, show: showSel.value, seats: selected.slice().sort(),
+          movie: movieSel.value, show: showSel.value, qty: qty,
         }),
       });
       var payData = await payRes.json();
@@ -847,7 +817,7 @@ body{background:#050508}
       cardError.classList.remove('hidden');
     }
   });
-  document.getElementById('ticketAgain').addEventListener('click', function () { form.reset(); selected = []; renderSeats(); fillShows(); pay.classList.add('hidden'); processing.classList.add('hidden'); document.getElementById('cardForm').classList.add('hidden'); document.getElementById('mpStatus').classList.add('hidden'); document.getElementById('mpConfirmBtn').classList.add('hidden'); done.classList.add('hidden'); form.classList.remove('hidden'); setStep(1); });
+  document.getElementById('ticketAgain').addEventListener('click', function () { form.reset(); qty = 2; renderQty(); fillShows(); pay.classList.add('hidden'); processing.classList.add('hidden'); document.getElementById('cardForm').classList.add('hidden'); document.getElementById('mpStatus').classList.add('hidden'); document.getElementById('mpConfirmBtn').classList.add('hidden'); done.classList.add('hidden'); form.classList.remove('hidden'); setStep(1); });
   document.getElementById('ticketViewMine').addEventListener('click', function () { closeTicket(); switchTab('entradas'); });
   /* ---------- Arranque ---------- */
   renderCandy();
