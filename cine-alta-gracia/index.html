@@ -13,26 +13,45 @@
   <a class="brand" href="#top"><img src="19-p-logo.png" alt="CinemaCenter Alta Gracia" width="56" height="56"><span>CinemaCenter<small>Alta Gracia</small></span></a>
   <button class="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
   <nav class="links">
+    <a href="#top">Inicio</a>
     <a href="#cartelera">Cartelera</a>
-    <a href="#estrenos">Próximos estrenos</a>
+    <a href="#programacion">Programación</a>
+    <a href="#estrenos">Estrenos</a>
     <a href="#info">Info</a>
     <a href="#contacto">Contacto</a>
   </nav>
 </header>
 
-<section class="hero" id="hero">
+<section class="hero" id="hero" aria-roledescription="carrusel" aria-label="Destacadas">
   <div class="hero-bg" id="heroBg"></div>
   <img class="hero-poster" id="heroPoster" alt="" width="300" height="420">
   <div class="hero-inner">
-    <p class="eyebrow">En cartelera hoy</p>
-    <h1 id="heroTitle">Cine en Alta Gracia</h1>
+    <p class="eyebrow" id="heroEye">En cartelera hoy</p>
+    <h1 id="heroTitle">CinemaCenter Alta Gracia</h1>
     <p class="hero-meta" id="heroMeta"></p>
     <p class="hero-syn" id="heroSyn"></p>
     <div class="hero-cta">
-      <a class="btn primary" href="#cartelera">Ver horarios</a>
+      <a class="btn primary" href="#cartelera" id="heroBuy">Ver horarios</a>
       <button class="btn ghost" id="heroInfo">Más info</button>
     </div>
   </div>
+  <div class="hero-ctrl">
+    <button id="hPrev" aria-label="Anterior">‹</button>
+    <div class="dots" id="heroDots"></div>
+    <button id="hNext" aria-label="Siguiente">›</button>
+  </div>
+</section>
+
+<section class="quick" aria-label="Accesos rápidos">
+  <a href="#cartelera"><b>Cartelera</b><span>Horarios y butacas</span></a>
+  <a href="#programacion"><b>Programación</b><span>Toda la semana</span></a>
+  <a href="#estrenos"><b>Estrenos</b><span>Lo que se viene</span></a>
+  <a href="#contacto"><b>Cómo llegar</b><span>Mapa y contacto</span></a>
+</section>
+
+<section class="sec" id="hoy">
+  <div class="sec-head"><h2>Hoy en el cine</h2><p id="hoyDate"></p></div>
+  <div class="today" id="today"></div>
 </section>
 
 <main>
@@ -47,7 +66,12 @@
   <p class="empty" id="empty" hidden>No hay funciones cargadas para este día.</p>
 </section>
 
-<section class="sec alt" id="estrenos">
+<section class="sec alt" id="programacion">
+  <div class="sec-head"><h2>Programación</h2><p>Todas las funciones cargadas, día por día.</p></div>
+  <div class="prog" id="prog"></div>
+</section>
+
+<section class="sec" id="estrenos">
   <div class="sec-head">
     <h2>Próximos estrenos</h2>
     <p>Lo que se viene a la sala.</p>
@@ -55,7 +79,12 @@
   <div class="rail" id="soon"></div>
 </section>
 
-<section class="sec" id="info">
+<section class="app">
+  <div><h2>Tu entrada, desde el celular</h2><p>Mirá la cartelera y comprá desde la app oficial del cine.</p></div>
+  <a class="btn primary" href="https://cinealtagracia.com.ar/es-AR" target="_blank" rel="noopener">Descargar la app</a>
+</section>
+
+<section class="sec alt" id="info">
   <div class="sec-head"><h2>Info útil</h2></div>
   <div class="cards">
     <article class="card"><h3>Clasificación</h3><p><b>ATP</b> apta para todo público · <b>+13</b> y <b>R-13</b> mayores de 13 · <b>R-17</b> mayores de 17.</p></div>
@@ -65,7 +94,18 @@
   </div>
 </section>
 
-<section class="sec alt" id="contacto">
+<section class="sec alt" id="faq">
+  <div class="sec-head"><h2>Preguntas frecuentes</h2></div>
+  <div class="faq">
+    <details><summary>¿Qué significa ATP, +13, R-13 o R-17?</summary><p>Es la clasificación por edad: ATP es apta para todo público, +13 y R-13 para mayores de 13, y R-17 para mayores de 17.</p></details>
+    <details><summary>¿Qué es una función SUB?</summary><p>Es una función con subtítulos en español. Las que no tienen la marca SUB son en español.</p></details>
+    <details><summary>¿Cómo veo los horarios de otro día?</summary><p>En la Cartelera elegí el día arriba. Solo aparecen los días con funciones cargadas.</p></details>
+    <details><summary>¿Cómo pido una devolución de entradas?</summary><p>Escribinos por el formulario de contacto o consultá en boletería.</p></details>
+    <details><summary>¿Cómo sé cuándo se estrena una película?</summary><p>Mirá la sección Estrenos: las que ya tienen fecha muestran cuántos días faltan.</p></details>
+  </div>
+</section>
+
+<section class="sec" id="contacto">
   <div class="sec-head"><h2>Contacto</h2><p>Dudas y sugerencias.</p></div>
   <div class="contact">
     <form id="cform" novalidate>
@@ -83,9 +123,12 @@
 </main>
 
 <footer>
-  <img src="19-p-logo.png" alt="" width="48" height="48">
-  <p>CinemaCenter Alta Gracia · Alta Gracia, Córdoba</p>
-  <p class="demo">Propuesta de rediseño por Mesa Webs. Contenido tomado de cinealtagracia.com.ar. Demo sin venta real de entradas.</p>
+  <div class="f-grid">
+    <div class="f-brand"><img src="19-p-logo.png" alt="" width="56" height="56"><p><b>CinemaCenter Alta Gracia</b><br>Alta Gracia, Córdoba</p></div>
+    <nav aria-label="Pie"><a href="#cartelera">Cartelera</a><a href="#programacion">Programación</a><a href="#estrenos">Estrenos</a><a href="#faq">Preguntas frecuentes</a><a href="#contacto">Contacto</a></nav>
+    <nav aria-label="Legal"><a href="https://cinealtagracia.com.ar/es-AR" target="_blank" rel="noopener">Términos y condiciones</a><a href="https://cinealtagracia.com.ar/es-AR" target="_blank" rel="noopener">Políticas de privacidad</a><a href="#top">Volver arriba ↑</a></nav>
+  </div>
+  <p class="demo">Propuesta de rediseño por Mesa Webs. Contenido tomado de cinealtagracia.com.ar el 9/12/2026. Demo sin venta real de entradas.</p>
 </footer>
 
 <div class="modal" id="modal" hidden>

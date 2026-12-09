@@ -9,14 +9,47 @@ let curDay=keys[0],genre='Todos';
 const PM={"407": "5-p-407.png", "463": "6-p-463.png", "464": "7-p-464.png", "489": "8-p-489.png", "491": "9-p-491.png", "492": "10-p-492.png", "493": "11-p-493.png", "503": "12-p-503.png", "504": "13-p-504.png", "505": "14-p-505.png", "506": "15-p-506.png", "507": "16-p-507.png", "508": "17-p-508.png", "509": "18-p-509.png"};
 const poster=id=>PM[id];
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slides=[];let si=0,timer;
+function mkSlides(){
+  ['491','407','508','492','509'].forEach(i=>byId[i]&&slides.push({id:i,eye:'En cartelera hoy',m:byId[i],today:true}));
+  D.soon.filter(s=>s[0]==='463').forEach(s=>slides.push({id:'463',eye:'Estreno '+s[2],m:byId['463'],today:false}));
+}
 function hero(){
-  const m=byId['491']||D.movies[0];
+  mkSlides();
+  $('#heroDots').innerHTML=slides.map((_,i)=>'<button aria-label="Ir a la destacada '+(i+1)+'"></button>').join('');
+  document.querySelectorAll('#heroDots button').forEach((b,i)=>b.onclick=()=>{go(i);auto()});
+  $('#hPrev').onclick=()=>{go(si-1);auto()};$('#hNext').onclick=()=>{go(si+1);auto()};
+  $('#hero').addEventListener('mouseenter',()=>clearInterval(timer));$('#hero').addEventListener('mouseleave',auto);
+  let x0=null;$('#hero').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  $('#hero').addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50){go(si+(d<0?1:-1));auto()}x0=null});
+  go(0);auto();
+}
+function auto(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>go(si+1),6500)}
+function go(n){
+  si=(n+slides.length)%slides.length;const s=slides[si],m=s.m;
   $('#heroBg').style.backgroundImage='url('+poster(m.id)+')';
-  $('#heroPoster').src=poster(m.id);$('#heroPoster').alt='Afiche de '+m.name;
-  $('#heroTitle').textContent=m.name;
+  const p=$('#heroPoster');p.src=poster(m.id);p.alt='Afiche de '+m.name;
+  $('#heroEye').textContent=s.eye;$('#heroTitle').textContent=m.name;
   $('#heroMeta').innerHTML='<span class="badge">'+esc(m.rating)+'</span><span>'+esc(m.genre)+'</span><span>'+m.dur+' min</span>';
   $('#heroSyn').textContent=m.syn;
+  $('#heroBuy').textContent=s.today?'Ver horarios':'Ver estrenos';$('#heroBuy').setAttribute('href',s.today?'#cartelera':'#estrenos');
   $('#heroInfo').onclick=()=>openFilm(m.id);
+  document.querySelectorAll('#heroDots button').forEach((b,i)=>b.setAttribute('aria-current',i===si));
+  const c=document.querySelector('.hero-inner');[c,p].forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''});
+}
+function today(){
+  const k=keys[0],d=parse(k);
+  $('#hoyDate').textContent=DN[d.getDay()]+' '+d.getDate()+' de diciembre';
+  $('#today').innerHTML=Object.keys(D.days[k]).filter(i=>byId[i]).map(i=>{const m=byId[i],t=D.days[k][i];
+    return '<div class="tcard" data-f="'+i+'"><img src="'+poster(i)+'" alt="Afiche de '+esc(m.name)+'" loading="lazy"><div><h3>'+esc(m.name)+'</h3><p>'+t.map(x=>x.h).join(' · ')+'</p></div></div>'}).join('');
+  document.querySelectorAll('.tcard').forEach(e=>e.onclick=()=>openFilm(e.dataset.f));
+}
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function prog(){
+  $('#prog').innerHTML=keys.map(k=>{const d=parse(k),day=D.days[k];
+    return '<div class="pday"><h3>'+DN[d.getDay()]+' '+d.getDate()+'<small>'+MES[d.getMonth()]+'</small></h3><div>'+Object.keys(day).filter(i=>byId[i]).map(i=>{const m=byId[i];
+      return '<div class="pfilm"><b>'+esc(m.name)+'</b><span class="badge">'+esc(m.rating)+'</span>'+day[i].map(t=>'<button class="pt" data-k="'+k+'" data-f="'+i+'" data-h="'+t.h+'">'+t.h+(t.sub?' SUB':'')+'</button>').join('')+'</div>'}).join('')+'</div></div>'}).join('');
+  document.querySelectorAll('.pt').forEach(b=>b.onclick=()=>{curDay=b.dataset.k;openSeats(b.dataset.f,b.dataset.h)});
 }
 function days(){
   $('#days').innerHTML=keys.map(k=>{const d=parse(k),n=Object.keys(D.days[k]).length;
@@ -37,8 +70,9 @@ function grid(){
   document.querySelectorAll('.poster,.film h3').forEach(e=>e.onclick=()=>openFilm(e.dataset.f));
   document.querySelectorAll('.time').forEach(e=>e.onclick=()=>openSeats(e.dataset.f,e.dataset.h));
 }
+function cd(f){if(f.indexOf('/')<0)return '';const[a,b,c]=f.split('/');const n=Math.ceil((new Date(+c,b-1,+a)-new Date(2026,11,9))/864e5);return n>0?'<p class="cd">Faltan '+n+' días</p>':''}
 function soon(){
-  $('#soon').innerHTML=D.soon.map(s=>'<div class="soon" data-i="'+s[0]+'"><img src="'+poster(s[0])+'" alt="Afiche de '+esc(s[1])+'" loading="lazy"><h4>'+esc(s[1])+'</h4><p>'+(s[2].indexOf('/')>0?'Estreno '+s[2]:s[2])+'</p></div>').join('');
+  $('#soon').innerHTML=D.soon.map(s=>'<div class="soon" data-i="'+s[0]+'"><img src="'+poster(s[0])+'" alt="Afiche de '+esc(s[1])+'" loading="lazy"><h4>'+esc(s[1])+'</h4><p>'+(s[2].indexOf('/')>0?'Estreno '+s[2]:s[2])+'</p>'+cd(s[2])+'</div>').join('');
   document.querySelectorAll('.soon').forEach(e=>e.onclick=()=>{const m=byId[e.dataset.i];const s=D.soon.find(x=>x[0]===e.dataset.i);
     open('<div class="m-film"><img src="'+poster(s[0])+'" alt=""><div><h3 id="mTitle">'+esc(s[1])+'</h3><p>'+(s[2].indexOf('/')>0?'Estreno: '+s[2]:'Fecha de estreno por confirmar.')+'</p>'+(m&&m.syn?'<p>'+esc(m.syn)+'</p>':'')+'</div></div>')});
 }
@@ -66,5 +100,5 @@ const nav=document.querySelector('.nav'),bg=document.querySelector('.burger'),ln
 bg.onclick=()=>{const o=ln.classList.toggle('open');nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
 ln.querySelectorAll('a').forEach(a=>a.onclick=()=>{ln.classList.remove('open');nav.classList.remove('open')});
 $('#cform').onsubmit=e=>{e.preventDefault();const f=e.target;$('#cnote').textContent=(f.e.validity.valid&&f.m.value.trim())?'Gracias. (Demo: el mensaje no se envía.)':'Completá correo y mensaje.'};
-hero();days();filters();grid();soon();
+hero();today();days();filters();grid();prog();soon();
 })();
