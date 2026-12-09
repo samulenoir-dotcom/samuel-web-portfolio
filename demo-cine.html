@@ -173,6 +173,7 @@
 <button type="button" id="ticketPayCard" class="rounded-xl border border-line bg-night px-5 py-4 text-left font-semibold">Tarjeta de crédito o débito <span class="block text-xs font-normal text-ink-soft">Pagás acá mismo, sin salir de la página · Simulación</span></button>
 <button type="button" id="ticketPayCash" class="rounded-xl border border-line bg-night px-5 py-4 text-left font-semibold">Reservar y pagar en boletería <span class="block text-xs font-normal text-ink-soft">Pagás cuando retirás las entradas · Simulación</span></button>
 </div>
+<p id="mpStatus" class="hidden mt-3 text-sm font-semibold">Te abrimos Mercado Pago en otra pestaña para completar el pago.</p>
 <div id="cardForm" class="hidden mt-3 rounded-xl border border-line bg-night p-4">
 <p class="text-sm font-semibold">Datos de la tarjeta</p>
 <div class="mt-3 grid gap-3">
@@ -215,6 +216,7 @@
     'La Psicópata': ['22:00 SUB']
   };
   var OCCUPIED = { 'A3': 1, 'A4': 1, 'B5': 1, 'B6': 1, 'C1': 1, 'D9': 1, 'D10': 1, 'E4': 1, 'F2': 1, 'F3': 1 };
+  var MP_API = ''; // URL del servidor de Mercado Pago cuando esté desplegado, ej. 'https://cine-mp.onrender.com'. Vacío = simulación.
   var modal = document.getElementById('ticketModal');
   var form = document.getElementById('ticketForm');
   var pay = document.getElementById('ticketPay');
@@ -278,7 +280,7 @@
     if (movie && SHOWS[movie]) { movieSel.value = movie; fillShows(); }
     if (showtime) { showSel.value = showtime; }
     form.classList.remove('hidden'); pay.classList.add('hidden'); processing.classList.add('hidden'); done.classList.add('hidden');
-    document.getElementById('cardForm').classList.add('hidden'); setStep(1);
+    document.getElementById('cardForm').classList.add('hidden'); document.getElementById('mpStatus').classList.add('hidden'); setStep(1);
     modal.classList.remove('hidden'); document.body.style.overflow = 'hidden';
     setTimeout(function () { var f = document.getElementById('tkName'); if (f) f.focus(); }, 50);
   }
@@ -311,7 +313,22 @@
     summary.textContent = lastSummary + '\nPago: ' + method;
     pay.classList.add('hidden'); done.classList.remove('hidden'); modal.scrollTop = 0; setStep(3);
   }
-  document.getElementById('ticketPayMP').addEventListener('click', function () { showProcessing(function () { finishPay('Mercado Pago (simulación)'); }); });
+  document.getElementById('ticketPayMP').addEventListener('click', function () {
+    if (!MP_API) { showProcessing(function () { finishPay('Mercado Pago (simulación)'); }); return; }
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 6000);
+    fetch(MP_API.replace(/\/$/, '') + '/create-preference', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ movie: movieSel.value, show: showSel.value, seats: selected.slice().sort() }),
+      signal: ctrl.signal,
+    }).then(function (r) { clearTimeout(timer); return r.json().then(function (d) { return { ok: r.ok, d: d }; }); }).then(function (res) {
+      if (res.ok && res.d && res.d.init_point) {
+        document.getElementById('mpStatus').classList.remove('hidden');
+        window.open(res.d.init_point, '_blank');
+      } else { showProcessing(function () { finishPay('Mercado Pago (simulación)'); }); }
+    }).catch(function () { clearTimeout(timer); showProcessing(function () { finishPay('Mercado Pago (simulación)'); }); });
+  });
   document.getElementById('ticketPayCash').addEventListener('click', function () { finishPay('Pago en boletería (simulación)'); });
   document.getElementById('ticketPayBack').addEventListener('click', function () { pay.classList.add('hidden'); document.getElementById('cardForm').classList.add('hidden'); form.classList.remove('hidden'); setStep(1); });
   document.getElementById('ticketPayCard').addEventListener('click', function () {
