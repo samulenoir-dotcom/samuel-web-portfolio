@@ -6,6 +6,7 @@
 <meta name="description" content="Demo para CinemaCenter Alta Gracia: cartelera, horarios, compra de entradas online con elección de butacas, candy bar y cómo llegar." />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://sdk.mercadopago.com/js/v2"></script>
 <script>tailwind.config={theme:{extend:{colors:{night:'#0A0A0E',panel:'#14141C',panel2:'#1C1C28',ink:'#F4F4F5','ink-soft':'#A1A1AA',line:'#26262F',brand:{DEFAULT:'#E50914',deep:'#B00610',soft:'#FDE8E9'},gold:'#F5C518'},fontFamily:{display:['Sora','sans-serif'],body:['Inter','sans-serif']}}}}</script>
 <style>html{scroll-behavior:smooth}::selection{background:#E50914;color:#fff}:focus-visible{outline:2px solid #E50914;outline-offset:3px;border-radius:6px}.seat{flex:1 1 0;min-width:0;height:30px;border-radius:8px 8px 3px 3px;font-size:11px;cursor:pointer}@media(max-width:480px){.seat{height:26px;font-size:10px;border-radius:6px 6px 2px 2px}}.spinner{width:36px;height:36px;border-radius:50%;border:3px solid #26262F;border-top-color:#E50914;animation:spin .8s linear infinite;margin:0 auto}@keyframes spin{to{transform:rotate(360deg)}}.seat.libre{background:#26262F;color:#A1A1AA}.seat.libre:hover{background:#E50914;color:#fff}.seat.elegida{background:#E50914;color:#fff}.seat.ocupada{background:#1C1C28;color:#52525B;cursor:not-allowed;text-decoration:line-through}.line-clamp-3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}</style>
 </head>
@@ -179,6 +180,7 @@
 <div class="mt-3 grid gap-3">
 <div><label class="text-xs font-semibold text-ink-soft" for="cardNum">Número de tarjeta</label><input id="cardNum" inputmode="numeric" autocomplete="off" placeholder="1234 5678 9012 3456" class="mt-1 w-full rounded-xl border border-line bg-panel px-4 py-3 text-sm" /></div>
 <div><label class="text-xs font-semibold text-ink-soft" for="cardName">Nombre en la tarjeta</label><input id="cardName" autocomplete="off" placeholder="Como figura en la tarjeta" class="mt-1 w-full rounded-xl border border-line bg-panel px-4 py-3 text-sm" /></div>
+<div><label class="text-xs font-semibold text-ink-soft" for="cardDoc">DNI del titular</label><input id="cardDoc" inputmode="numeric" autocomplete="off" placeholder="12345678" class="mt-1 w-full rounded-xl border border-line bg-panel px-4 py-3 text-sm" /></div>
 <div class="grid grid-cols-2 gap-3">
 <div><label class="text-xs font-semibold text-ink-soft" for="cardExp">Vencimiento</label><input id="cardExp" inputmode="numeric" autocomplete="off" placeholder="MM/AA" class="mt-1 w-full rounded-xl border border-line bg-panel px-4 py-3 text-sm" /></div>
 <div><label class="text-xs font-semibold text-ink-soft" for="cardCvc">CVC</label><input id="cardCvc" inputmode="numeric" autocomplete="off" placeholder="123" class="mt-1 w-full rounded-xl border border-line bg-panel px-4 py-3 text-sm" /></div>
@@ -186,7 +188,7 @@
 </div>
 <p id="cardError" class="hidden mt-3 text-sm font-semibold" style="color:#E50914"></p>
 <button type="button" id="cardPayBtn" class="mt-4 w-full rounded-full bg-brand px-7 py-3.5 font-semibold text-white hover:bg-brand-deep">Pagar</button>
-<p class="mt-3 text-xs leading-relaxed text-ink-soft">Simulación: no se cobra nada y los datos no se guardan ni se envían a ningún lado. No uses tu tarjeta real.</p>
+<p class="mt-3 text-xs leading-relaxed text-ink-soft">En modo simulación no se cobra nada y los datos no se guardan. Con la pasarela conectada, los datos viajan cifrados a Mercado Pago y nunca se guardan acá. No uses tu tarjeta real salvo que estés probando el pago real.</p>
 </div>
 <button type="button" id="ticketPayBack" class="mt-4 text-sm font-semibold underline">Volver a la compra</button>
 <p class="mt-4 text-xs leading-relaxed text-ink-soft">El botón de Mercado Pago abre el checkout real (monto fijo del link). El pago con tarjeta es una simulación: no se cobra nada y los datos no se guardan.</p>
@@ -218,6 +220,7 @@
   var OCCUPIED = { 'A3': 1, 'A4': 1, 'B5': 1, 'B6': 1, 'C1': 1, 'D9': 1, 'D10': 1, 'E4': 1, 'F2': 1, 'F3': 1 };
   var MP_API = ''; // URL del servidor de Mercado Pago cuando esté desplegado, ej. 'https://cine-mp.onrender.com'. Vacío = simulación.
   var MP_PAYMENT_LINK = 'https://mpago.la/2DjQApM'; // Link de pago real de Samuel (monto fijo, cobra a su cuenta). Vacío = no usar.
+  var MP_PUBLIC_KEY = ''; // Clave pública de Mercado Pago (prueba o producción). Vacía = simulación.
   var modal = document.getElementById('ticketModal');
   var form = document.getElementById('ticketForm');
   var pay = document.getElementById('ticketPay');
@@ -354,16 +357,57 @@
     cardExp.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
   });
   cardCvc.addEventListener('input', function () { cardCvc.value = cardCvc.value.replace(/\D/g, '').slice(0, 4); });
-  document.getElementById('cardPayBtn').addEventListener('click', function () {
+  document.getElementById('cardPayBtn').addEventListener('click', async function () {
     var num = cardNum.value.replace(/\D/g, '');
+    var realMode = MP_PUBLIC_KEY && MP_API;
     var err = '';
     if (num.length < 15) { err = 'Revisá el número de la tarjeta.'; }
     else if (!document.getElementById('cardName').value.trim()) { err = 'Falta el nombre que figura en la tarjeta.'; }
     else if (!/^\d{2}\/\d{2}$/.test(cardExp.value)) { err = 'El vencimiento va como MM/AA.'; }
     else if (cardCvc.value.length < 3) { err = 'Revisá el código de seguridad (CVC).'; }
+    else if (realMode && !/^\d{7,8}$/.test(document.getElementById('cardDoc').value.replace(/\D/g, ''))) { err = 'Falta el DNI del titular.'; }
     if (err) { cardError.textContent = err; cardError.classList.remove('hidden'); return; }
     cardError.classList.add('hidden');
-    showProcessing(function () { finishPay('Tarjeta •••• ' + num.slice(-4) + ' (simulación)'); });
+    if (!realMode) { showProcessing(function () { finishPay('Tarjeta •••• ' + num.slice(-4) + ' (simulación)'); }); return; }
+    form.classList.add('hidden'); pay.classList.add('hidden');
+    processing.classList.remove('hidden'); modal.scrollTop = 0;
+    try {
+      var mp = new MercadoPago(MP_PUBLIC_KEY, { locale: 'es-AR' });
+      var pm = await mp.getPaymentMethod({ bin: num.slice(0, 6) });
+      var exp = cardExp.value.split('/');
+      var tokenRes = await mp.createCardToken({
+        cardNumber: num,
+        cardholderName: document.getElementById('cardName').value.trim(),
+        cardExpirationMonth: exp[0],
+        cardExpirationYear: '20' + exp[1],
+        securityCode: cardCvc.value,
+        identificationType: 'DNI',
+        identificationNumber: document.getElementById('cardDoc').value.replace(/\D/g, ''),
+      });
+      var payRes = await fetch(MP_API.replace(/\/$/, '') + '/pay-card', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          token: tokenRes.id,
+          payment_method_id: pm.id,
+          payer_email: document.getElementById('tkEmail').value.trim(),
+          movie: movieSel.value, show: showSel.value, seats: selected.slice().sort(),
+        }),
+      });
+      var payData = await payRes.json();
+      processing.classList.add('hidden');
+      if (payRes.ok && payData.status === 'approved') { finishPay('Tarjeta •••• ' + num.slice(-4) + ' — Mercado Pago (pago real)'); }
+      else if (payData.status === 'in_process') { finishPay('Tarjeta •••• ' + num.slice(-4) + ' — Mercado Pago (pago en revisión)'); }
+      else {
+        pay.classList.remove('hidden');
+        cardError.textContent = (payData && payData.user_message) || 'El pago fue rechazado. Revisá los datos o probá con otra tarjeta.';
+        cardError.classList.remove('hidden');
+      }
+    } catch (e) {
+      processing.classList.add('hidden'); pay.classList.remove('hidden');
+      cardError.textContent = 'No se pudo conectar con Mercado Pago. Intentá de nuevo.';
+      cardError.classList.remove('hidden');
+    }
   });
   document.getElementById('ticketAgain').addEventListener('click', function () { form.reset(); selected = []; renderSeats(); fillShows(); pay.classList.add('hidden'); processing.classList.add('hidden'); document.getElementById('cardForm').classList.add('hidden'); done.classList.add('hidden'); form.classList.remove('hidden'); setStep(1); });
 })();
