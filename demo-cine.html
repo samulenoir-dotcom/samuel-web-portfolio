@@ -375,7 +375,7 @@ body{background:#060F1A}
     'La Psicópata': ['22:00 SUB']
   };
   var MP_API = ''; // URL del servidor de Mercado Pago cuando esté desplegado, ej. 'https://cine-mp.onrender.com'. Vacío = simulación.
-  var MP_PAYMENT_LINK = 'https://mpago.la/2DjQApM'; // Link de pago real de Samuel (monto fijo, cobra a su cuenta). Vacío = no usar.
+  var MP_PAYMENT_LINK = 'https://mpago.la/2DjQApM'; // Link de pago real de Samuel (monto fijo, cobra a su cuenta). Vacío = no usar. Cuando el servidor esté desplegado, vaciarlo para que el cobro use la preferencia con el total exacto (entradas + candy).
   var MP_PUBLIC_KEY = ''; // Clave pública de Mercado Pago (prueba o producción). Vacía = simulación.
   var FB = 'https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/';
   var MOVIES = {
@@ -636,6 +636,7 @@ body{background:#060F1A}
   var qtySummary = document.getElementById('qtySummary');
   var lastSummary = '';
   var lastCandy = [];
+  var lastCandyData = [];
   if (!modal || !form) return;
   Object.keys(SHOWS).forEach(function (m) { var o = document.createElement('option'); o.textContent = m; o.value = m; movieSel.appendChild(o); });
   function fillShows() {
@@ -711,6 +712,8 @@ body{background:#060F1A}
     var get = function (id) { return document.getElementById(id).value.trim(); };
     lastCandy = [];
     CANDY.forEach(function (c) { if (CART[c.id]) lastCandy.push(c.name + ' × ' + CART[c.id]); });
+    lastCandyData = [];
+    CANDY.forEach(function (c) { if (CART[c.id]) lastCandyData.push({ id: c.id, name: c.name, qty: CART[c.id] }); });
     lastSummary = 'Película: ' + movieSel.value + '\nFunción: hoy, miércoles 9 de diciembre · ' + showSel.value + ' · 2D\nEntradas: ' + qty + (qty === 1 ? ' entrada' : ' entradas') + '\nNombre: ' + get('tkName') + '\nEmail: ' + get('tkEmail') + (lastCandy.length ? '\nCandy: ' + lastCandy.join(', ') : '');
     document.getElementById('ticketPaySummary').textContent = lastSummary + '\nTotal: a definir por el cine' + (lastCandy.length ? '\n\nEl link de Mercado Pago es de monto fijo (demo). En la versión real, el total se calcula con tus entradas + candy y se cobra ese monto exacto.' : '');
     form.classList.add('hidden'); pay.classList.remove('hidden'); modal.scrollTop = 0; setStep(2);
@@ -756,7 +759,7 @@ body{background:#060F1A}
     fetch(MP_API.replace(/\/$/, '') + '/create-preference', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ movie: movieSel.value, show: showSel.value, qty: qty }),
+      body: JSON.stringify({ movie: movieSel.value, show: showSel.value, qty: qty, candy: lastCandyData }),
       signal: ctrl.signal,
     }).then(function (r) { clearTimeout(timer); return r.json().then(function (d) { return { ok: r.ok, d: d }; }); }).then(function (res) {
       if (res.ok && res.d && res.d.init_point) {
@@ -822,7 +825,7 @@ body{background:#060F1A}
           token: tokenRes.id,
           payment_method_id: pm.id,
           payer_email: document.getElementById('tkEmail').value.trim(),
-          movie: movieSel.value, show: showSel.value, qty: qty,
+          movie: movieSel.value, show: showSel.value, qty: qty, candy: lastCandyData,
         }),
       });
       var payData = await payRes.json();
