@@ -70,7 +70,7 @@ function grid(){
   document.querySelectorAll('.poster,.film h3').forEach(e=>e.onclick=()=>openFilm(e.dataset.f));
   document.querySelectorAll('.time').forEach(e=>e.onclick=()=>openSeats(e.dataset.f,e.dataset.h));
 }
-function cd(f){if(f.indexOf('/')<0)return '';const[a,b,c]=f.split('/');const n=Math.ceil((new Date(+c,b-1,+a)-new Date(2026,11,9))/864e5);return n>0?'<p class="cd">Faltan '+n+' días</p>':''}
+function cd(f){if(f.indexOf('/')<0)return '';const[a,b,c]=f.split('/');const n=Math.ceil((new Date(+c,b-1,+a)-(t=>new Date(t.getFullYear(),t.getMonth(),t.getDate()))(new Date()))/864e5);return n>1?'<p class="cd">Faltan '+n+' días</p>':n===1?'<p class="cd">Es mañana</p>':n===0?'<p class="cd">Se estrena hoy</p>':''}
 function soon(){
   $('#soon').innerHTML=D.soon.map(s=>'<div class="soon" data-i="'+s[0]+'"><img src="'+poster(s[0])+'" alt="Afiche de '+esc(s[1])+'" loading="lazy"><h4>'+esc(s[1])+'</h4><p>'+(s[2].indexOf('/')>0?'Estreno '+s[2]:s[2])+'</p>'+cd(s[2])+'</div>').join('');
   document.querySelectorAll('.soon').forEach(e=>e.onclick=()=>{const m=byId[e.dataset.i];const s=D.soon.find(x=>x[0]===e.dataset.i);
