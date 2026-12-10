@@ -48,7 +48,7 @@ body{background:#060F1A}
 <div class="app-shell relative pb-28">
 <header class="sticky top-0 z-40 border-b border-line bg-night/95 backdrop-blur">
 <div class="flex items-center justify-between px-4 py-3">
-<a href="#" data-tab-link="peliculas" class="flex items-center gap-2.5"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Empresas%2F294%2F4000%2Flogo.png?alt=media" alt="CinemaCenter Alta Gracia" class="h-9 w-auto rounded-full" /><span class="leading-tight"><span class="block font-display text-sm font-bold">CinemaCenter</span><span class="block text-[11px] text-ink-soft">Alta Gracia</span></span></a>
+<a href="#" data-tab-link="peliculas" class="flex items-center gap-2.5"><img src="https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Empresas%2F294%2F4000%2Flogo.png?alt=media" alt="CinemaCenter Alta Gracia" class="h-10 w-auto rounded-full" /></a>
 <span class="rounded-full bg-panel2 px-3 py-1.5 text-[11px] font-semibold text-ink-soft">Hoy · mié 9 dic</span>
 </div>
 </header>
@@ -311,10 +311,11 @@ body{background:#060F1A}
 <div><p class="text-sm font-semibold">¿Cuántas entradas? <span class="font-normal text-ink-soft">(máx. 10 por compra)</span></p><div class="mt-2 flex items-center gap-4 rounded-xl border border-line bg-night p-4"><button type="button" id="qtyMinus" aria-label="Quitar una entrada" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-xl font-bold hover:bg-panel2">−</button><span id="qtyValue" class="min-w-10 text-center font-display text-3xl font-black">2</span><button type="button" id="qtyPlus" aria-label="Agregar una entrada" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-xl font-bold hover:bg-panel2">+</button><span class="text-sm text-ink-soft">entradas para esta función</span></div><p id="qtySummary" class="mt-2 text-sm text-ink-soft">2 entradas.</p></div>
 <div><label class="text-sm font-semibold" for="tkName">Nombre</label><input id="tkName" required placeholder="Tu nombre" class="mt-1 w-full rounded-xl border border-line bg-night px-4 py-3 text-sm" /></div>
 <div><label class="text-sm font-semibold" for="tkEmail">Email</label><input id="tkEmail" type="email" required placeholder="tu@email.com" class="mt-1 w-full rounded-xl border border-line bg-night px-4 py-3 text-sm" /></div>
-<div id="ticketCandyBox" class="hidden rounded-xl border border-line bg-night p-4">
-<p class="text-sm font-semibold">Tu pedido del candy bar</p>
-<ul id="ticketCandyItems" class="mt-2 space-y-1 text-sm text-ink-soft"></ul>
-<p class="mt-2 text-xs text-ink-soft">Se retira en el candy bar mostrando tus entradas.</p>
+<div id="ticketCandyBox" class="rounded-xl border border-line bg-night p-4">
+<p class="text-sm font-semibold">Sumá algo del candy bar <span class="font-normal text-ink-soft">(opcional)</span></p>
+<p class="mt-1 text-xs text-ink-soft">Lo retirás en el candy bar mostrando tus entradas. Precios a definir por el cine.</p>
+<div id="ticketCandyPicker" class="mt-3 space-y-3"></div>
+<ul id="ticketCandyItems" class="mt-3 space-y-1 text-sm text-ink-soft"></ul>
 </div>
 <button type="submit" class="w-full rounded-full bg-brand px-7 py-3.5 font-semibold text-white hover:bg-brand-deep">Continuar al pago →</button>
 </form>
@@ -659,19 +660,38 @@ body{background:#060F1A}
   qtyMinus.addEventListener('click', function () { if (qty > 1) { qty--; renderQty(); } });
   qtyPlus.addEventListener('click', function () { if (qty < 10) { qty++; renderQty(); } });
   renderQty();
+  function renderTicketCandy() {
+    var box = document.getElementById('ticketCandyPicker');
+    box.innerHTML = '';
+    CANDY.forEach(function (c) {
+      var qC = CART[c.id] || 0;
+      var row = document.createElement('div');
+      row.className = 'flex items-center gap-3';
+      var info = document.createElement('div');
+      info.className = 'min-w-0 flex-1';
+      info.innerHTML = '<p class="text-sm font-semibold">' + c.icon + ' ' + c.name + '</p><p class="text-xs leading-relaxed text-ink-soft">' + c.desc + '</p>';
+      var minus = document.createElement('button');
+      minus.type = 'button'; minus.textContent = '−'; minus.className = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-base font-bold hover:bg-panel2';
+      minus.addEventListener('click', function () { if (CART[c.id]) { CART[c.id]--; if (!CART[c.id]) delete CART[c.id]; save('cine_candy', CART); renderCandy(); renderTicketCandy(); } });
+      var q = document.createElement('span');
+      q.className = 'w-6 text-center text-sm font-bold'; q.textContent = qC;
+      var plus = document.createElement('button');
+      plus.type = 'button'; plus.textContent = '+'; plus.className = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-base font-bold hover:bg-panel2';
+      plus.addEventListener('click', function () { CART[c.id] = (CART[c.id] || 0) + 1; save('cine_candy', CART); renderCandy(); renderTicketCandy(); });
+      row.appendChild(info); row.appendChild(minus); row.appendChild(q); row.appendChild(plus);
+      box.appendChild(row);
+    });
+    var ul = document.getElementById('ticketCandyItems');
+    ul.innerHTML = '';
+    CANDY.forEach(function (c) { if (CART[c.id]) { var li = document.createElement('li'); li.textContent = c.icon + ' ' + c.name + ' × ' + CART[c.id]; ul.appendChild(li); } });
+  }
   function openTicket(movie, showtime) {
     if (movie && SHOWS[movie]) { movieSel.value = movie; fillShows(); }
     if (showtime) { showSel.value = showtime; }
     qty = 2; renderQty();
     form.classList.remove('hidden'); pay.classList.add('hidden'); processing.classList.add('hidden'); done.classList.add('hidden');
     document.getElementById('cardForm').classList.add('hidden'); document.getElementById('mpStatus').classList.add('hidden'); document.getElementById('mpConfirmBtn').classList.add('hidden'); setStep(1);
-    var candyBox = document.getElementById('ticketCandyBox');
-    if (cartCount() > 0) {
-      candyBox.classList.remove('hidden');
-      var ul = document.getElementById('ticketCandyItems');
-      ul.innerHTML = '';
-      CANDY.forEach(function (c) { if (CART[c.id]) { var li = document.createElement('li'); li.textContent = c.icon + ' ' + c.name + ' × ' + CART[c.id]; ul.appendChild(li); } });
-    } else { candyBox.classList.add('hidden'); }
+    renderTicketCandy();
     modal.classList.remove('hidden'); document.body.style.overflow = 'hidden';
     setTimeout(function () { var f = document.getElementById('tkName'); if (f) f.focus(); }, 50);
   }
@@ -692,7 +712,7 @@ body{background:#060F1A}
     lastCandy = [];
     CANDY.forEach(function (c) { if (CART[c.id]) lastCandy.push(c.name + ' × ' + CART[c.id]); });
     lastSummary = 'Película: ' + movieSel.value + '\nFunción: hoy, miércoles 9 de diciembre · ' + showSel.value + ' · 2D\nEntradas: ' + qty + (qty === 1 ? ' entrada' : ' entradas') + '\nNombre: ' + get('tkName') + '\nEmail: ' + get('tkEmail') + (lastCandy.length ? '\nCandy: ' + lastCandy.join(', ') : '');
-    document.getElementById('ticketPaySummary').textContent = lastSummary + '\nTotal: a definir por el cine';
+    document.getElementById('ticketPaySummary').textContent = lastSummary + '\nTotal: a definir por el cine' + (lastCandy.length ? '\n\nEl link de Mercado Pago es de monto fijo (demo). En la versión real, el total se calcula con tus entradas + candy y se cobra ese monto exacto.' : '');
     form.classList.add('hidden'); pay.classList.remove('hidden'); modal.scrollTop = 0; setStep(2);
   });
   function showProcessing(cb) {
